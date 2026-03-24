@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Studio · SsangHy Hanbok · Busan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F6F1E9;--sand:#EAE0D0;--blush:#C9A99A;--rose:#8B5E52;--dark:#1A1610;--gold:#B8986A;--gold-light:#D4B896;--text-muted:rgba(26,22,16,0.55);--text-dim:rgba(26,22,16,0.35);}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--dark);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+
+/* LANG BAR */
+.lang-bar{position:fixed;top:0;left:0;right:0;z-index:1000;height:40px;background:var(--dark);display:flex;align-items:center;justify-content:flex-end;padding:0 32px;gap:4px;}
+.lang-lbl{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(246,241,233,0.3);margin-right:10px;}
+.lang-btn{background:none;border:1px solid rgba(246,241,233,0.15);color:rgba(246,241,233,0.45);padding:3px 12px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .25s;}
+.lang-btn:hover,.lang-btn.active{background:var(--gold);border-color:var(--gold);color:var(--dark);}
+
+/* NAV */
+nav{position:fixed;top:40px;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:14px 48px;background:rgba(246,241,233,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(184,152,106,0.18);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;letter-spacing:4px;text-transform:uppercase;color:var(--dark);text-decoration:none;transition:all .3s;}
+.nav-logo b{color:var(--gold);font-weight:300;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-size:10px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;color:var(--dark);opacity:.6;transition:opacity .2s;}
+.nav-links a:hover{opacity:1;color:var(--rose);}
+
+/* HERO */
+.hero{min-height:100vh;padding-top:80px;display:flex;align-items:center;justify-content:center;background:var(--dark);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-10%;left:-10%;width:70%;height:120%;background:radial-gradient(ellipse,rgba(201,169,154,0.12) 0%,transparent 65%);pointer-events:none;}
+.hero::after{content:'';position:absolute;bottom:0;right:-10%;width:60%;height:80%;background:radial-gradient(ellipse,rgba(184,152,106,0.08) 0%,transparent 60%);pointer-events:none;}
+.hero-content{position:relative;text-align:center;padding:0 24px;max-width:900px;}
+.hero-eyebrow{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;animation:fadeUp .8s ease .2s both;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(56px,10vw,120px);font-weight:300;line-height:.92;color:var(--cream);margin-bottom:20px;animation:fadeUp .8s ease .4s both;}
+.hero-title em{font-style:italic;color:var(--blush);display:block;}
+.hero-sub{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:rgba(246,241,233,0.38);margin-bottom:52px;animation:fadeUp .8s ease .6s both;}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeUp .8s ease .8s both;}
+.btn-gold{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--dark);padding:14px 36px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:all .3s;}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid rgba(246,241,233,0.25);color:rgba(246,241,233,0.7);padding:14px 36px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all .3s;}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+.hero-stats{position:absolute;bottom:40px;left:0;right:0;display:flex;justify-content:center;gap:60px;animation:fadeUp .8s ease 1s both;}
+.hero-stat{text-align:center;}
+.hero-stat-num{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--cream);line-height:1;}
+.hero-stat-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(246,241,233,0.3);margin-top:4px;}
+
+/* BOOK POPUP */
+.book-overlay{display:none;position:fixed;inset:0;background:rgba(26,22,16,0.8);z-index:2000;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+.book-overlay.open{display:flex;}
+.book-modal{background:var(--dark);border:1px solid rgba(184,152,106,0.3);padding:48px 40px;max-width:420px;width:90%;position:relative;animation:fadeUp .3s ease both;}
+.book-modal-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-style:italic;color:var(--blush);margin-bottom:8px;}
+.book-modal-sub{font-size:11px;letter-spacing:1px;color:rgba(246,241,233,0.35);margin-bottom:32px;}
+.book-close{position:absolute;top:16px;right:20px;background:none;border:none;color:rgba(246,241,233,0.4);font-size:20px;cursor:pointer;transition:color .2s;}
+.book-close:hover{color:var(--gold);}
+.book-btns{display:flex;flex-direction:column;gap:12px;}
+.book-btn{display:flex;align-items:center;gap:14px;padding:16px 20px;text-decoration:none;font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;transition:all .25s;border:1px solid;}
+.book-btn-mess{background:var(--gold);border-color:var(--gold);color:var(--dark);}
+.book-btn-mess:hover{background:var(--gold-light);}
+.book-btn-phone{background:transparent;border-color:rgba(246,241,233,0.25);color:rgba(246,241,233,0.8);}
+.book-btn-phone:hover{border-color:var(--gold);color:var(--gold);}
+.book-btn-zalo{background:transparent;border-color:rgba(6,141,253,0.35);color:rgba(6,141,253,0.85);}
+.book-btn-zalo:hover{border-color:#068dfd;color:#068dfd;}
+.book-btn-icon{width:36px;height:36px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;}
+
+/* ABOUT */
+.about-section{padding:90px 48px;background:var(--cream);}
+.about-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+.sec-eye{display:flex;align-items:center;gap:14px;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.sec-eye::before{content:'';width:36px;height:1px;background:var(--gold);}
+h2.serif{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4.5vw,54px);font-weight:300;line-height:1.08;margin-bottom:18px;}
+h2.serif em{font-style:italic;color:var(--rose);}
+.about-text p{font-size:14px;line-height:1.95;color:var(--text-muted);margin-bottom:16px;}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px;}
+.astat{border-left:2px solid var(--gold);padding-left:16px;}
+.astat-num{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--rose);line-height:1;}
+.astat-lbl{font-size:10px;letter-spacing:1px;color:var(--text-dim);margin-top:3px;}
+.about-card{background:var(--dark);padding:44px 36px;position:relative;overflow:hidden;}
+.about-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--blush),transparent);}
+.about-card-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-style:italic;color:var(--blush);margin-bottom:22px;}
+.about-card ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.about-card li{font-size:13px;color:rgba(246,241,233,0.7);padding-left:18px;position:relative;line-height:1.6;}
+.about-card li::before{content:'◆';position:absolute;left:0;top:3px;color:var(--gold);font-size:7px;}
+.about-addr{background:var(--sand);padding:16px 36px;margin-top:2px;font-size:11px;color:var(--text-muted);}
+
+/* SERVICES */
+.svc-section{background:var(--dark);padding:90px 48px;}
+.svc-header{text-align:center;max-width:680px;margin:0 auto 52px;}
+.svc-header h2.serif{color:var(--cream);}
+.svc-header p{font-size:13px;color:rgba(246,241,233,0.4);line-height:1.8;margin-top:12px;}
+
+/* TOP TABS */
+.svc-tabs{display:flex;justify-content:center;gap:3px;margin-bottom:44px;flex-wrap:wrap;}
+.svc-tab{background:none;border:1px solid rgba(246,241,233,0.12);color:rgba(246,241,233,0.4);padding:10px 22px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;transition:all .25s;position:relative;}
+.svc-tab:hover{border-color:rgba(184,152,106,0.4);color:rgba(246,241,233,0.7);}
+.svc-tab.active{background:var(--gold);border-color:var(--gold);color:var(--dark);}
+.svc-tab.star-tab::after{content:'★';position:absolute;top:-6px;right:-6px;font-size:8px;background:var(--blush);color:var(--cream);padding:1px 4px;border-radius:2px;}
+
+/* SUB TABS */
+.sub-tabs{display:flex;justify-content:center;gap:3px;margin-bottom:36px;flex-wrap:wrap;}
+.sub-tab{background:none;border:1px solid rgba(246,241,233,0.1);color:rgba(246,241,233,0.35);padding:7px 18px;font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.sub-tab:hover{color:rgba(246,241,233,0.6);}
+.sub-tab.active{border-color:rgba(184,152,106,0.5);color:var(--gold-light);}
+
+/* CARDS SCROLL */
+.cards-wrap{overflow-x:auto;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--gold) rgba(246,241,233,0.05);display:flex;justify-content:center;}
+.cards-wrap::-webkit-scrollbar{height:3px;}
+.cards-wrap::-webkit-scrollbar-thumb{background:var(--gold);}
+.cards-row{display:flex;gap:16px;padding:4px 0;flex-wrap:nowrap;}
+
+/* PKG CARD */
+.pkg-card{background:rgba(246,241,233,0.04);border:1px solid rgba(246,241,233,0.08);padding:34px 28px;width:320px;flex-shrink:0;position:relative;transition:all .35s;overflow:hidden;cursor:pointer;}
+.pkg-card:hover{border-color:rgba(184,152,106,0.3);background:rgba(246,241,233,0.07);transform:translateY(-4px);}
+.pkg-card.selected{border-color:var(--gold);background:rgba(184,152,106,0.1);}
+.pkg-card.selected::after{content:'✓ Đã chọn';position:absolute;bottom:56px;right:16px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);}
+.pkg-badge{position:absolute;top:0;right:0;background:var(--blush);color:var(--cream);font-size:8px;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;}
+.pkg-tier{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.pkg-price{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:300;color:var(--cream);line-height:1;}
+.pkg-price sup{font-size:16px;color:var(--gold);vertical-align:super;}
+.pkg-vat{font-size:10px;color:rgba(246,241,233,0.25);margin-bottom:22px;margin-top:4px;}
+.pkg-div{height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin-bottom:20px;}
+.pkg-feats{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.pkg-feats li{font-size:12px;color:rgba(246,241,233,0.6);padding-left:16px;position:relative;line-height:1.5;}
+.pkg-feats li::before{content:'—';position:absolute;left:0;color:var(--gold);font-size:10px;}
+.pkg-feats .fcat{font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-top:14px;margin-bottom:4px;padding-left:0;}
+.pkg-feats .fcat::before{display:none;}
+.pkg-sel-btn{width:100%;margin-top:20px;background:rgba(184,152,106,0.15);border:1px solid rgba(184,152,106,0.3);color:var(--gold-light);padding:10px;font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .25s;}
+.pkg-sel-btn:hover,.pkg-card.selected .pkg-sel-btn{background:var(--gold);border-color:var(--gold);color:var(--dark);}
+
+/* ADDONS */
+.addons-wrap{max-width:1200px;margin:40px auto 0;background:rgba(246,241,233,0.04);border:1px solid rgba(184,152,106,0.15);padding:36px;}
+.addons-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-style:italic;color:var(--blush);margin-bottom:6px;}
+.addons-sub{font-size:11px;color:rgba(246,241,233,0.35);margin-bottom:24px;}
+.addons-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;}
+
+/* ADDON ITEM with qty */
+.addon-item{background:rgba(246,241,233,0.04);border:1px solid rgba(246,241,233,0.07);padding:14px 16px;transition:all .2s;}
+.addon-item:hover{border-color:rgba(184,152,106,0.25);}
+.addon-item.active{border-color:var(--gold);background:rgba(184,152,106,0.08);}
+.addon-top{display:flex;align-items:flex-start;gap:12px;}
+.addon-info{flex:1;}
+.addon-name{font-size:12px;color:rgba(246,241,233,0.75);line-height:1.4;}
+.addon-unit-price{font-size:11px;color:var(--gold);margin-top:2px;}
+.addon-ctrl{display:flex;align-items:center;gap:0;margin-top:10px;}
+.addon-btn{width:28px;height:28px;background:rgba(184,152,106,0.15);border:1px solid rgba(184,152,106,0.3);color:var(--gold-light);font-size:14px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif;}
+.addon-btn:hover{background:var(--gold);color:var(--dark);}
+.addon-qty{width:36px;height:28px;background:rgba(246,241,233,0.05);border:1px solid rgba(184,152,106,0.2);border-left:none;border-right:none;color:var(--cream);font-size:13px;text-align:center;font-family:'DM Sans',sans-serif;}
+.addon-subtotal{font-size:11px;color:rgba(246,241,233,0.45);margin-top:4px;}
+.addon-item.discount .addon-unit-price{color:var(--rose);}
+.addon-item.discount .addon-btn:hover{background:var(--rose);border-color:var(--rose);}
+
+/* STICKY CALC */
+.calc-sticky{position:fixed;top:88px;right:0;z-index:900;background:rgba(26,22,16,0.95);border-left:2px solid var(--gold);border-bottom:1px solid rgba(184,152,106,0.3);padding:16px 20px;min-width:200px;display:none;backdrop-filter:blur(8px);}
+.calc-sticky.show{display:block;}
+.calc-sticky-label{font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.calc-sticky-total{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--cream);line-height:1;}
+.calc-sticky-total sup{font-size:14px;color:var(--gold);vertical-align:super;}
+.calc-sticky-note{font-size:9px;color:rgba(246,241,233,0.25);margin-top:2px;}
+.calc-sticky-breakdown{margin-top:8px;display:flex;flex-direction:column;gap:3px;}
+.calc-sticky-line{font-size:10px;color:rgba(246,241,233,0.45);display:flex;justify-content:space-between;gap:8px;}
+.calc-sticky-reset{margin-top:8px;background:none;border:1px solid rgba(246,241,233,0.1);color:rgba(246,241,233,0.3);padding:4px 10px;font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .2s;width:100%;}
+.calc-sticky-reset:hover{border-color:var(--blush);color:var(--blush);}
+
+/* PRINT */
+.print-section{background:var(--cream);padding:90px 48px;}
+.print-inner{max-width:1000px;margin:0 auto;}
+.print-tabs{display:flex;gap:3px;margin-bottom:32px;flex-wrap:wrap;}
+.print-tab{background:none;border:1px solid rgba(26,22,16,0.15);color:var(--text-muted);padding:8px 20px;font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.print-tab.active{background:var(--dark);border-color:var(--dark);color:var(--cream);}
+.ptable{width:100%;border-collapse:collapse;font-size:13px;}
+.ptable thead tr{background:var(--dark);}
+.ptable th{padding:12px 18px;text-align:left;color:var(--cream);font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:400;}
+.ptable td{padding:12px 18px;border-bottom:1px solid rgba(26,22,16,0.07);color:var(--text-muted);}
+.ptable tr:nth-child(even) td{background:rgba(232,224,208,0.3);}
+.pc{color:var(--rose)!important;font-weight:500;}
+.pe{color:var(--text-dim)!important;font-size:12px;}
+
+/* PROCESS */
+.process-section{background:var(--sand);padding:90px 48px;}
+.process-inner{max-width:1080px;margin:0 auto;}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:48px;}
+.step{background:var(--cream);padding:32px 24px;position:relative;overflow:hidden;}
+.step::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.step:hover::after{transform:scaleX(1);}
+.step-num{font-family:'Cormorant Garamond',serif;font-size:52px;color:rgba(184,152,106,0.18);line-height:1;margin-bottom:14px;}
+.step h3{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--dark);margin-bottom:8px;}
+.step p{font-size:12px;line-height:1.85;color:var(--text-muted);}
+
+/* CONTACT */
+.contact-section{background:var(--dark);padding:90px 48px 70px;text-align:center;}
+.contact-section h2.serif{color:var(--cream);margin-bottom:52px;}
+.contact-section h2.serif em{color:var(--blush);}
+.contact-grid{display:flex;justify-content:center;gap:52px;flex-wrap:wrap;margin-bottom:60px;}
+.contact-item .c-lbl{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.contact-item .c-val{font-family:'Cormorant Garamond',serif;font-size:17px;color:rgba(246,241,233,0.8);line-height:1.6;}
+.contact-divider{height:1px;background:rgba(246,241,233,0.07);margin-bottom:52px;}
+
+/* SOCIAL FLOAT */
+.soc-float{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:800;display:flex;flex-direction:column;gap:0;}
+.soc-btn{width:44px;height:44px;background:rgba(26,22,16,0.9);border:1px solid rgba(184,152,106,0.2);border-right:none;display:flex;align-items:center;justify-content:center;text-decoration:none;color:rgba(246,241,233,0.55);font-size:13px;transition:all .25s;}
+.soc-btn:hover{background:var(--gold);color:var(--dark);border-color:var(--gold);}
+
+/* FOOTER */
+footer{background:#0C0A07;text-align:center;padding:40px 48px;font-size:10px;letter-spacing:1px;color:rgba(246,241,233,0.2);}
+footer a{color:var(--gold);text-decoration:none;}
+.footer-top{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:900px;margin:0 auto 32px;text-align:left;}
+.footer-brand{font-family:'Cormorant Garamond',serif;}
+.footer-brand-name{font-size:22px;color:var(--cream);letter-spacing:3px;text-transform:uppercase;}
+.footer-brand-sub{font-size:13px;font-style:italic;color:var(--blush);margin-top:4px;}
+.footer-brand-tagline{font-size:11px;color:rgba(246,241,233,0.3);margin-top:8px;letter-spacing:1px;}
+.footer-brand-info{margin-top:16px;font-size:11px;color:rgba(246,241,233,0.35);line-height:1.9;font-family:'DM Sans',sans-serif;}
+.footer-social-grid{display:flex;flex-direction:column;gap:8px;}
+.footer-social-title{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.footer-social-link{font-size:11px;color:rgba(246,241,233,0.35);text-decoration:none;transition:color .2s;display:flex;align-items:center;gap:8px;}
+.footer-social-link:hover{color:var(--gold);}
+.footer-social-link span{font-size:9px;letter-spacing:1px;opacity:.5;}
+.footer-bottom{border-top:1px solid rgba(246,241,233,0.07);padding-top:24px;font-size:10px;color:rgba(246,241,233,0.2);}
+
+/* LANG */
+[data-lang]{display:none;}
+[data-lang].lx{display:block;}
+[data-lang-i]{display:none;}
+[data-lang-i].lx{display:inline;}
+
+/* ANIM */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  nav{padding:14px 24px;}
+  .nav-links{display:none;}
+  .about-section,.svc-section,.print-section,.process-section,.contact-section{padding:70px 24px;}
+  .about-inner{grid-template-columns:1fr;gap:36px;}
+  .process-steps{grid-template-columns:1fr 1fr;}
+  .soc-float{display:none;}
+  .footer-top{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .hero-stats{gap:30px;}
+  .process-steps{grid-template-columns:1fr;}
+  .contact-grid{flex-direction:column;align-items:center;gap:28px;}
+  .addons-grid{grid-template-columns:1fr;}
+}
+
+/* ── CHERRY BLOSSOM ── */
+.blossom-canvas{position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:0.7;}
+.hero-title em{color:#E8A5BB;}
+.pkg-price sup{color:#D4A0B4;}
+.hero::before{background:radial-gradient(ellipse,rgba(242,184,198,0.1) 0%,transparent 65%);}
+.pkg-card.selected{border-color:#D4A0B4;background:rgba(212,160,180,0.1);}
+.pkg-card.selected .pkg-sel-btn{background:#C8909A;border-color:#C8909A;color:#fff;}
+.svc-tab.active{background:linear-gradient(135deg,var(--gold) 50%,#C8909A 100%);border-color:var(--gold);}
+.pkg-div{background:linear-gradient(90deg,#C8909A,transparent);}
+
+</style>
+</head>
+<body>
+
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <span class="lang-lbl"><span data-lang="vi" class="lx">Ngôn ngữ</span><span data-lang="en">Language</span><span data-lang="ko">언어</span></span>
+  <button class="lang-btn active" onclick="setLang('vi')">VI</button>
+  <button class="lang-btn" onclick="setLang('en')">EN</button>
+  <button class="lang-btn" onclick="setLang('ko')">KO</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo" id="navLogo">San <b>·</b> Studio</a>
+  <ul class="nav-links">
+    <li><a href="#about" onclick="smoothTo('about')"><span data-lang="vi" class="lx">Về chúng tôi</span><span data-lang="en">About</span><span data-lang="ko">소개</span></a></li>
+    <li><a href="#services" onclick="smoothTo('services')"><span data-lang="vi" class="lx">Dịch vụ</span><span data-lang="en">Services</span><span data-lang="ko">서비스</span></a></li>
+    <li><a href="#prints" onclick="smoothTo('prints')"><span data-lang="vi" class="lx">In ấn</span><span data-lang="en">Prints</span><span data-lang="ko">인쇄</span></a></li>
+    <li><a href="#process" onclick="smoothTo('process')"><span data-lang="vi" class="lx">Quy trình</span><span data-lang="en">Process</span><span data-lang="ko">과정</span></a></li>
+    <li><a href="#contact" onclick="smoothTo('contact')"><span data-lang="vi" class="lx">Liên hệ</span><span data-lang="en">Contact</span><span data-lang="ko">연락</span></a></li>
+  </ul>
+</nav>
+
+<!-- BOOK POPUP -->
+<div class="book-overlay" id="bookOverlay" onclick="closeBook(event)">
+  <div class="book-modal">
+    <button class="book-close" onclick="closeBookDirect()">✕</button>
+    <div class="book-modal-title"><span data-lang="vi" class="lx">Đặt lịch ngay</span><span data-lang="en">Book Now</span><span data-lang="ko">예약하기</span></div>
+    <div class="book-modal-sub"><span data-lang="vi" class="lx">Chọn cách liên hệ với San Studio</span><span data-lang="en">Choose how to reach San Studio</span><span data-lang="ko">연락 방법을 선택하세요</span></div>
+    <div class="book-btns">
+      <a href="https://m.me/meosm.meo" target="_blank" class="book-btn book-btn-mess">
+        <div class="book-btn-icon">💬</div>
+        <span data-lang="vi" class="lx">Nhắn tin Messenger</span><span data-lang="en">Message on Messenger</span><span data-lang="ko">메신저로 연락</span>
+      </a>
+      <a href="tel:01095589708" class="book-btn book-btn-phone">
+        <div class="book-btn-icon">📞</div>
+        <span>010.9558.9708</span>
+      </a>
+      <a href="https://zalo.me/+821095589708" target="_blank" class="book-btn book-btn-zalo">
+        <div class="book-btn-icon" style="font-size:11px;font-weight:700;letter-spacing:-0.5px;">Zalo</div>
+        <span data-lang="vi" class="lx">Nhắn qua Zalo</span><span data-lang="en">Message on Zalo</span><span data-lang="ko">잘로로 연락</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- STICKY CALC -->
+<div class="calc-sticky" id="calcSticky">
+  <div class="calc-sticky-label"><span data-lang="vi" class="lx">Tổng ước tính</span><span data-lang="en">Est. Total</span><span data-lang="ko">예상 총액</span></div>
+  <div class="calc-sticky-total"><sup>₩</sup><span id="stickyNum">0</span></div>
+  <div class="calc-sticky-note"><span data-lang="vi" class="lx">Chưa VAT · Tham khảo</span><span data-lang="en">Excl. VAT · Reference</span><span data-lang="ko">VAT 미포함 · 참고용</span></div>
+  <div class="calc-sticky-breakdown" id="stickyBreak"></div>
+  <button class="calc-sticky-reset" onclick="resetCalc()">↺ <span data-lang="vi" class="lx">Đặt lại</span><span data-lang="en">Reset</span><span data-lang="ko">초기화</span></button>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Premium Photography Studio · Busan, Korea</p>
+    <h1 class="hero-title">San Studio<em>& SsangHy Hanbok</em></h1>
+    <p class="hero-sub">
+      <span data-lang="vi" class="lx">Chụp Ảnh Chuyên Nghiệp · Busan, Hàn Quốc</span>
+      <span data-lang="en">Every moment, thoughtfully captured</span>
+      <span data-lang="ko">당신의 특별한 순간을 아름답게</span>
+    </p>
+    <div class="hero-actions">
+      <button class="btn-gold" onclick="smoothTo('services')">
+        <span data-lang="vi" class="lx">Xem bảng giá</span><span data-lang="en">View Packages</span><span data-lang="ko">패키지 보기</span>
+      </button>
+      <button class="btn-ghost" onclick="openBook()">
+        <span data-lang="vi" class="lx">Đặt lịch ngay</span><span data-lang="en">Book Now</span><span data-lang="ko">예약하기</span>
+      </button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">₩150K+</div><div class="hero-stat-label"><span data-lang="vi" class="lx">Bắt đầu từ</span><span data-lang="en">Starting from</span><span data-lang="ko">시작 가격</span></div></div>
+    <div class="hero-stat"><div class="hero-stat-num">5</div><div class="hero-stat-label"><span data-lang="vi" class="lx">Loại dịch vụ</span><span data-lang="en">Service types</span><span data-lang="ko">서비스 종류</span></div></div>
+    <div class="hero-stat"><div class="hero-stat-num">3</div><div class="hero-stat-label"><span data-lang="vi" class="lx">Ngôn ngữ</span><span data-lang="en">Languages</span><span data-lang="ko">지원 언어</span></div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="about-text reveal">
+      <div class="sec-eye"><span data-lang="vi" class="lx">Về chúng tôi</span><span data-lang="en">About</span><span data-lang="ko">소개</span></div>
+      <h2 class="serif"><span data-lang="vi" class="lx">Hai Thương Hiệu, <em>Một Đam Mê</em></span><span data-lang="en">Two Brands, <em>One Passion</em></span><span data-lang="ko">두 브랜드, <em>하나의 열정</em></span></h2>
+      <p data-lang="vi" class="lx"><strong>San Studio</strong> — Dịch vụ chụp ảnh cưới, cá nhân, gia đình chuyên nghiệp tại Busan. Đội ngũ giàu kinh nghiệm với trang phục đa dạng và không gian studio đẳng cấp.</p>
+      <p data-lang="vi" class="lx"><strong>SsangHy Hanbok</strong> — Chuyên cho thuê và chụp ảnh hanbok truyền thống Hàn Quốc, lưu giữ những khoảnh khắc văn hóa đẹp đẽ.</p>
+      <p data-lang="en"><strong>San Studio</strong> — Professional wedding, personal & family photography in Busan. Experienced team, diverse outfits, premium studio spaces.</p>
+      <p data-lang="en"><strong>SsangHy Hanbok</strong> — Specializing in traditional Korean hanbok rentals and photography sessions.</p>
+      <p data-lang="ko"><strong>San Studio</strong> — 부산의 전문 웨딩·개인·가족 사진 스튜디오. 다양한 의상과 프리미엄 스튜디오 공간.</p>
+      <p data-lang="ko"><strong>SsangHy Hanbok</strong> — 전통 한복 대여 및 촬영 전문.</p>
+      <div class="about-stats">
+        <div class="astat"><div class="astat-num">5</div><div class="astat-lbl"><span data-lang="vi" class="lx">Loại dịch vụ</span><span data-lang="en">Services</span><span data-lang="ko">서비스</span></div></div>
+        <div class="astat"><div class="astat-num">₩150K</div><div class="astat-lbl"><span data-lang="vi" class="lx">Giá khởi điểm</span><span data-lang="en">Starting price</span><span data-lang="ko">시작 가격</span></div></div>
+        <div class="astat"><div class="astat-num">100%</div><div class="astat-lbl"><span data-lang="vi" class="lx">Minh bạch giá</span><span data-lang="en">Transparent</span><span data-lang="ko">투명한 가격</span></div></div>
+        <div class="astat"><div class="astat-num">3</div><div class="astat-lbl"><span data-lang="vi" class="lx">Ngôn ngữ</span><span data-lang="en">Languages</span><span data-lang="ko">언어</span></div></div>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:.15s">
+      <div class="about-card">
+        <div class="about-card-title">San Studio · SsangHy Hanbok</div>
+        <ul>
+          <li data-lang="vi" class="lx">Chụp studio với nhiều concept đa dạng</li><li data-lang="en">Multi-concept studio photography</li><li data-lang="ko">다양한 콘셉트 스튜디오 촬영</li>
+          <li data-lang="vi" class="lx">Chụp ngoại cảnh tại các địa điểm đẹp Busan</li><li data-lang="en">Outdoor shoots at scenic Busan locations</li><li data-lang="ko">부산 야외 촬영</li>
+          <li data-lang="vi" class="lx">Trang điểm & làm tóc chuyên nghiệp</li><li data-lang="en">Professional makeup & hairstyling</li><li data-lang="ko">전문 메이크업 및 헤어</li>
+          <li data-lang="vi" class="lx">Cho thuê váy cưới, hanbok, trang phục</li><li data-lang="en">Wedding dress, hanbok & outfit rentals</li><li data-lang="ko">웨딩드레스, 한복 대여</li>
+          <li data-lang="vi" class="lx">In ấn cao cấp & album ảnh</li><li data-lang="en">Premium prints & photo albums</li><li data-lang="ko">고품질 인쇄물 및 앨범</li>
+        </ul>
+      </div>
+      <div class="about-addr">📍 부산 사상구 백양대로 689 2층 &nbsp;·&nbsp; Biz: 762-74-00583</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="svc-section" id="services">
+  <div class="svc-header reveal">
+    <div class="sec-eye" style="justify-content:center;"><span data-lang="vi" class="lx">Bảng giá</span><span data-lang="en">Pricing</span><span data-lang="ko">가격표</span></div>
+    <h2 class="serif"><span data-lang="vi" class="lx">Các Gói <em>Chụp Ảnh</em></span><span data-lang="en">Photography <em>Packages</em></span><span data-lang="ko">촬영 <em>패키지</em></span></h2>
+    <p data-lang="vi" class="lx">Tất cả giá chưa bao gồm VAT. Chọn gói, thêm dịch vụ và xem tổng giá ước tính ngay.</p>
+    <p data-lang="en">All prices exclude VAT. Select a package, add services and see estimated total instantly.</p>
+    <p data-lang="ko">모든 가격은 VAT 미포함. 패키지를 선택하고 서비스를 추가해 즉시 예상 총액을 확인하세요.</p>
+  </div>
+
+  <!-- TOP TABS -->
+  <div class="svc-tabs">
+    <button class="svc-tab star-tab active" onclick="showSvc('cuoi',this)" id="tab-cuoi">
+      <span data-lang="vi" class="lx">Cưới</span><span data-lang="en">Wedding</span><span data-lang="ko">웨딩</span>
+    </button>
+    <button class="svc-tab" onclick="showSvc('canhan',this)" id="tab-canhan">
+      <span data-lang="vi" class="lx">Cá Nhân</span><span data-lang="en">Personal</span><span data-lang="ko">개인</span>
+    </button>
+    <button class="svc-tab" onclick="showSvc('giadinh',this)" id="tab-giadinh">
+      <span data-lang="vi" class="lx">Gia Đình</span><span data-lang="en">Family</span><span data-lang="ko">가족</span>
+    </button>
+    <button class="svc-tab" onclick="showSvc('hanbok',this)" id="tab-hanbok">
+      <span data-lang="vi" class="lx">Hanbok</span><span data-lang="en">Hanbok</span><span data-lang="ko">한복</span>
+    </button>
+    <button class="svc-tab" onclick="showSvc('dacbiet',this)" id="tab-dacbiet">
+      <span data-lang="vi" class="lx">Đặc Biệt</span><span data-lang="en">Special</span><span data-lang="ko">특별</span>
+    </button>
+  </div>
+
+  <!-- ═══ CƯỚI ═══ -->
+  <div id="svc-cuoi" class="svc-panel">
+    <div class="sub-tabs">
+      <button class="sub-tab active" onclick="showSub('cuoi','basic',this)">Basic</button>
+      <button class="sub-tab" onclick="showSub('cuoi','luxury',this)">Luxury</button>
+      <button class="sub-tab" onclick="showSub('cuoi','vip',this)">VIP + Diamond</button>
+      <button class="sub-tab" onclick="showSub('cuoi','sp',this)"><span data-lang="vi" class="lx">Đặc biệt</span><span data-lang="en">Special</span><span data-lang="ko">특별</span></button>
+    </div>
+    <div id="cuoi-basic" class="sub-panel">
+      <div class="cards-wrap"><div class="cards-row">
+        <div class="pkg-card" data-price="600000" data-name="Basic 1">
+          <div class="pkg-tier">Basic 1</div><div class="pkg-price"><sup>₩</sup>600,000</div>
+          <div class="pkg-vat"><span data-lang="vi" class="lx">Chưa VAT</span><span data-lang="en">Excl.VAT</span><span data-lang="ko">VAT별도</span></div>
+          <div class="pkg-div"></div>
+          <ul class="pkg-feats">
+            <li class="fcat"><span data-lang="vi" class="lx">Địa điểm & Tạo kiểu</span><span data-lang="en">Location & Styling</span><span data-lang="ko">장소 & 스타일</span></li>
+            <li><span data-lang="vi" class="lx">1 concept studio · 1 trang điểm · 1 kiểu tóc</span><span data-lang="en">1 studio concept · 1 makeup · 1 hairstyle</span><span data-lang="ko">스튜디오 1개 · 메이크업 · 헤어 1회</span></li>
+            <li class="fcat"><span data-lang="vi" class="lx">Ảnh & Trang phục</span><span data-lang="en">Photos & Outfits</span><span data-lang="ko">사진 & 의상</span></li>
+            <li><span data-lang="vi" class="lx">10 ảnh JPG · 1 váy cơ bản · 1 vest · 1 bộ tự chuẩn bị</span><span data-lang="en">10 JPGs · 1 basic dress · 1 vest · self-prepared</span><span data-lang="ko">수정사진 10장 · 기본 드레스 1벌 · 베스트 1벌</span></li>
+            <li class="fcat"><span data-lang="vi" class="lx">Nhân sự & In ấn</span><span data-lang="en">Staff & Prints</span><span data-lang="ko">스태프 & 인쇄</span></li>
+            <li><span data-lang="vi" class="lx">1 nhiếp ảnh gia · 1 trợ lý · Ảnh lớn 50×75cm</span><span data-lang="en">1 photographer · 1 assistant · Large print 50×75cm</span><span data-lang="ko">사진작가 1명 · 케어 1명 · 대형인화 50×75cm</span></li>
+          </ul>
+          <button class="pkg-sel-btn" onclick="selectPkg(this)"><span data-lang="vi" class="lx">Chọn gói này</span><span data-lang="en">Select</span><span data-lang="ko">선택</span></button>
+        </div>
+        <div class="pkg-card" data-price="900000" data-name="Basic 2">
+          <div class="pkg-badge">Popular</div>
+          <div class="pkg-tier">Basic 2</div><div class="pkg-price"><sup>₩</sup>900,000</div>
+          <div class="pkg-vat"><span data-lang="vi" class="lx">Chưa VAT</span><span data-lang="en">Excl.VAT</span><span data-lang="ko">VAT별도</span></div>
+          <div class="pkg-div"></div>
+          <ul class="pkg-feats">
+            <li class="fcat"><span data-lang="vi" class="lx">Địa điểm & Tạo kiểu</span><span data-lang="en">Location & Styling</span><span data-lang="ko">장소 & 스타일</span></li>
+            <li><span data-lang="vi" class="lx">2 concept studio · 1 trang điểm · 1-2 kiểu tóc</span><span data-lang="en">2 studio concepts · 1 makeup · 1-2 hairstyles</span><span data-lang="ko">스튜디오 2개 · 메이크업 · 헤어 1-2회</span></li>
+            <li class="fcat"><span data-lang="vi" class="lx">Ảnh & Trang phục</span><span data-lang="en">Photos & Outfits</span><span data-lang="ko">사진 & 의상</span></li>
+            <li><span data-lang="vi" class="lx">20 ảnh JPG · 2 váy cơ bản · 2 vest · 1 bộ tự chuẩn bị</span><span data-lang="en">20 JPGs · 2 basic dresses · 2 vests · self-prepared</span><span data-lang="ko">수정사진 20장 · 기본 드레스 2벌 · 베스트 2벌</span></li>
+            <li class="fcat"><span data-lang="vi" class="lx">Nhân sự & In ấn</span><span data-lang="en">Staff & Prints</span><span data-lang="ko">스태프 & 인쇄</span></li>
+            <li><span data-lang="vi" class="lx">1 nhiếp ảnh gia · 1 trợ lý · Ảnh lớn 50×75cm · 3 ảnh để bàn</span><span data-lang="en">1 photographer · 1 assistant · Large print + 3 table prints</span><span data-lang="ko">사진작가 1명 · 케어 1명 · 대형인화 + 탁상사진 3장</span></li>
+          </ul>
+          <button class="pkg-sel-btn" onclick="selectPkg(this)"><span data-lang="vi" class="lx">Chọn gói này</span><span data-lang="en">Select</span><span data-lang="ko">선택</span></button>
+        </div>
+        <div class="pkg-card" data-price="1300000" data-name="Basic 3">
+          <div class="pkg-tier">Basic 3</div><div class="pkg-price"><sup>₩</sup>1,300,000</div>
+          <div class="pkg-vat"><span data-lang="vi" class="lx">Chưa VAT</span><span data-lang="en">Excl.VAT</span><span data-lang="ko">VAT별도</span></div>
+          <div class="pkg-div"></div>
+          <ul class="pkg-feats">
+            <li class="fcat"><span data-lang="vi" class="lx">Địa điểm & Tạo kiểu</span><span data-lang="en">Location & Styling</span><span data-lang="ko">장소 & 스타일</span></li>
+            <li><span data-lang="vi" class="lx">3 concept studio · 1 trang điểm · 1-3 kiểu tóc</span><span data-lang="en">3 studio concepts · 1 makeup · 1-3 hairstyles</span><span data-lang="ko">스튜디오 3개 · 메이크업 · 헤어 1-3회</span></li>
+            <li class="fcat"><span data-lang="vi" class="lx">Ảnh & Trang phục</span><span data-lang="en">Photos & Outfits</span><span data-lang="ko">사진 & 의상</span></li>
+            <li><span data-lang="vi" class="lx">30 ảnh JPG · 3 váy cơ bản · 3 vest · 1 bộ tự chuẩn bị</span><span data-lang="en">30 JPGs · 3 basic dresses · 3 vests · self-prepared</span><span data-lang="ko">수정사진 30장 · 기본 드레스 3벌 · 베스트 3벌</span></li>
+            <li class="fcat"><span data-lang="vi" class="lx">Nhân sự & In ấn</span><span data-lang="en">Staff & Prints</span><span data-lang="ko">스태프 & 인쇄</span></li>
+            <li><span data-lang="vi" class="lx">1 nhiếp ảnh gia · 1 trợ lý · Ảnh lớn 50×75cm · 5 ảnh để bàn</span><span data-lang="en">1 photographer · 1 assistant · Large print + 5 table prints</span><span data-lang="ko">사진작가 1명 · 케어 1명 · 대형인화 + 탁상사진 5장</span></li>
+          </ul>
+          <button class="pkg-sel-btn" onclick="selectPkg(this)"><span data-lang="vi" class="lx">Chọn gói này</span><span data-lang="en">Select</span><span data-lang="ko">선택</span></button>
+        </div>
+      </div></div>
+    </div>
+    <div id="cuoi-luxury" class="sub-panel" style="display:none">
+      <div class="cards-wrap"><div class="cards-row">
+        <div class="pkg-card" data-price="1350000" data-name="Luxury 1">
+          <div class="pkg-tier">Luxury 1</div><div class="pkg-price"><sup>₩</sup>1,350,000</div>
+          <div class="pkg-vat"><span data-lang="vi" class="lx">Chưa VAT</span><span data-lang="en">Excl.VAT</span><span data-lang="ko">VAT별도</span></div><div class="pkg-div"></div>
+          <ul class="pkg-feats">
+            <li><span data-lang="vi" class="lx">1 concept studio · 1 địa điểm ngoại cảnh Busan</span><span data-lang="en">1 studio + 1 outdoor Busan</span><span data-lang="ko">스튜디오 1개 · 야외 1곳</span></li>
+            <li><span data-lang="vi" class="lx">1 trang điểm · 1-2 kiểu tóc · 25 ảnh JPG</span><span data-lang="en">1 makeup · 1-2 hairstyles · 25 JPGs</span><span data-lang="ko">메이크업 1회 · 헤어 1-2회 · 25장</span></li>
+            <li><span data-lang="vi" class="lx">2 váy cơ bản · 2 vest · 1 tự chuẩn bị</span><span data-lang="en">2 basic dresses · 2 vests · self-prepared</span><span data-lang="ko">기본 드레스 2벌 · 베스트 2벌</span></li>
+            <li><span data-lang="vi" class="lx">1 nhiếp ảnh gia · 1 trợ lý · Ảnh lớn 50×75cm · 5 để bàn</span><span data-lang="en">1 photographer · 1 assistant · Large print + 5 table prints</span><span data-lang="ko">사진작가 · 케어 · 대형인화 + 탁상사진 5장</span></li>
+          </ul>
+          <button class="pkg-sel-btn" onclick="selectPkg(this)"><span data-lang="vi" class="lx">Chọn gói này</span><span data-lang="en">Select</span><span data-lang="ko">선택</span></button>
+        </div>
+        <div class="pkg-card" data-price="1650000" data-name="Luxury 2">
+          <div class="pkg-badge" style="background:var(--gold);color:var(--dark);">Best Value</div>
+          <div class="pkg-tier">Luxury 2</div><div class="pkg-price"><sup>₩</sup>1,650,000</div>
+          <div class="pkg-vat"><span data-lang="vi" class="lx">Chưa VAT</span><span data-lang="en">Excl.VAT</span><span data-lang="ko">VAT별도</span></div><div class="pkg-div"></div>
+          <ul class="pkg-feats">
+            <li><span data-lang="vi" class="lx">3 concept studio · 1 địa điểm ngoại cảnh Busan</span><span data-lang="en">3 studio concepts + 1 outdoor Busan</span><span data-lang="ko">스튜디오 3개 · 야외 1곳</span></li>
+            <li><span data-lang="vi" class="lx">1 trang điểm · 1-3 kiểu tóc · 35 ảnh JPG</span><span data-lang="en">1 makeup · 1-3 hairstyles · 35 JPGs</span><span data-lang="ko">메이크업 1회 · 헤어 1-3회 · 35장</span></li>
+            <li><span data-lang="vi" class="lx">2 váy cơ bản · 1 váy Diamond · 3 vest · 1 tự chuẩn bị</span><span data-lang="en">2 basic + 1 Diamond dress · 3 vests</span><span data-lang="ko">기본 2벌 · 다이아몬드 1벌 · 베스트 3벌</span></li>
+            <li><span data-lang="vi" class="lx">1 nhiếp ảnh gia · 1 trợ lý · Ảnh lớn 50×75cm · 3 để bàn · 1 album tiêu chuẩn</span><span data-lang="en">Photographer · assistant · Large print + 3 table + standard album</span><span data-lang="ko">사진작가 · 케어 · 대형인화 + 탁상 3장 + 앨범</span></li>
+          </ul>
+          <button class="pkg-sel-btn" onclick="selectPkg(this)"><span data-lang="vi" class="lx">Chọn gói này</span><span data-lang="en">Select</span><span data-lang="ko">선택</span></button>
+        </div>
+        <div class="pkg-card" data-price="1950000" data-name="Luxury 3">
+          <div class="pkg-tier">Luxury 3</div><div class="pkg-price"><sup>₩</sup>1,950,000</div>
+          <div class="pkg-vat"><span data-lang="vi" class="lx">Chưa VAT</span><span data-lang="en">Excl.VAT</span><span data-lang="ko">VAT별도</span></div><div class="pkg-div"></div>
+          <ul class="pkg-feats">
+            <li><span data-lang="vi" class="lx">3 concept studio · 1 ngoại cảnh Busan + studio lân cận</span><span data-lang="en">3 studio + 1 outdoor Busan + 1 nearby</span><span data-lang="ko">스튜디오 3개 · 야외 + 스튜디오 근처</span></li>
+            <li><span data-lang="vi" class="lx">1 trang điểm · 1-4 kiểu tóc · 45 ảnh JPG</span><span data-lang="en">1 makeup · 1-4 hairstyles · 45 JPGs</span><span data-lang="ko">메이크업 1회 · 헤어 1-4회 · 45장</span></li>
+            <li><span data-lang="vi" class="lx">2 váy cơ bản · 2 váy Diamond · 4 vest · 1 tự chuẩn bị</span><span data-lang="en">2 basic + 2 Diamond · 4 vests</span><span data-lang="ko">기본 2벌 · 다이아몬드 2벌 · 베스트 4벌</span></li>
+            <li><span data-lang="vi" class="lx">1 nhiếp ảnh gia · 1-2 trợ lý · Ảnh lớn 50×75cm · 5 để bàn · 1 album cao cấp</span><span data-lang="en">Photographer · 1-2 assistants · Large print + 5 table + premium album</span><span data-lang="ko">사진작가 · 케어 1-2명 · 대형인화 + 탁상 5장 + 프리미엄 앨범</span></li>
+          </ul>
+          <button class="pkg-sel-btn" onclick="selectPkg(this)"><span data-lang="vi" class="lx">Chọn gói này</span><span data-lang="en">Select</span><span data-lang="ko">선택</span></button>
+        </div>
+      </div></div>
+    </div>
+    <div id="cuoi-vip" class="sub-panel" style="display:none">
+      <div class="cards-wrap"><div class="cards-row">
+        <div class="pkg-card" data-price="2500000" data-name="VIP">
+          <div class="pkg-tier">VIP</div><div class="pkg-price"><sup>₩</sup>2,500,000</div>
+          <div class="pkg-vat"><span data-lang="vi" class="lx">Chưa VAT</span><span data-lang="en">Excl.VAT</span><span data-lang="ko">VAT별도</span></div><div class="pkg-div"></div>
+          <ul class="pkg-feats">
+            <li><span data-lang="vi" class="lx">3 concept studio · 2 địa điểm ngoại cảnh Busan</span><span data-lang="en">3 studio concepts · 2 outdoor Busan</span><span data-lang="ko">스튜디오 3개 · 야외 2곳</span></li>
+            <li><span data-lang="vi" class="lx">1 trang điểm · 1-4 kiểu tóc · 55 ảnh JPG</span><span data-lang="en">1 makeup · 1-4 hairstyles · 55 JPGs</span><span data-lang="ko">메이크업 1회 · 헤어 1-4회 · 55장</span></li>
+            <li><span data-lang="vi" class="lx">2 váy cơ bản · 3 váy Diamond · 5 vest</span><span data-lang="en">2 basic + 3 Diamond dresses · 5 vests</span><span data-lang="ko">기본 2벌 · 다이아몬드 3벌 · 베스트 5벌</span></li>
+            <li><span data-lang="vi" class="lx">1 nhiếp ảnh gia · 1 quay phim · 2 trợ lý</span><span data-lang="en">1 photographer · 1 videographer · 2 assistants</span><span data-lang="ko">사진작가 · 비디오 · 케어 2명</span></li>
+            <li><span data-lang="vi" class="lx">Ảnh lớn 60×90cm · 5 để bàn · BTS · Highlight · 1-3 TikTok · Album cao cấp</span><span data-lang="en">Large 60×90cm · 5 table · BTS · Highlight · 1-3 TikTok · Premium album</span><span data-lang="ko">60×90cm · 탁상 5장 · BTS · 하이라이트 · TikTok · 앨범</span></li>
+          </ul>
+          <button class="pkg-sel-btn" onclick="selectPkg(this)"><span data-lang="vi" class="lx">Chọn gói này</span><span data-lang="en">Select</span><span data-lang="ko">선택</span></button>
+        </div>
+        <div class="pkg-card" data-price="3500000" data-name="Diamond" style="border-color:rgba(201,169,154,0.3)">
+          <div class="pkg-badge" style="background:var(--blush);">Ultimate</div>
+          <div class="pkg-tier">Diamond</div><div class="pkg-price"><sup>₩</sup>3,500,000</div>
+          <div class="pkg-vat"><span data-lang="vi" class="lx">Chưa VAT</span><span data-lang="en">Excl.VAT</span><span data-lang="ko">VAT별도</span></div><div class="pkg-div"></div>
+          <ul class="pkg-feats">
+            <li><span data-lang="vi" class="lx">2 ngày chụp trọn vẹn · Tư vấn & lên kế hoạch trực tiếp</span><span data-lang="en">2 full shooting days · Direct consultation & planning</span><span data-lang="ko">2일 전체 촬영 · 직접 상담 & 기획</span></li>
+            <li><span data-lang="vi" class="lx">Thử váy cưới tư vấn trực tiếp · Quay video chuyên nghiệp</span><span data-lang="en">Dress fitting with consultation · Professional video</span><span data-lang="ko">드레스 피팅 · 전문 영상 촬영</span></li>
+            <li><span data-lang="vi" class="lx">70 ảnh JPG · Toàn bộ đội ngũ sản xuất</span><span data-lang="en">70 edited JPGs · Full production team</span><span data-lang="ko">수정사진 70장 · 전체 프로덕션 팀</span></li>
+            <li><span data-lang="vi" class="lx">2 ảnh lớn 60×90cm · 5 để bàn · 2 BTS · 2 Highlight · 1-5 TikTok · Album cao cấp</span><span data-lang="en">2 large prints · 5 table · 2 BTS · 2 Highlights · 1-5 TikTok · Premium album</span><span data-lang="ko">대형인화 2장 · 탁상 5장 · BTS 2 · 하이라이트 2 · TikTok 1-5 · 앨범</span></li>
+          </ul>
+          <button class="pkg-sel-btn" onclick="selectPkg(this)"><span data-lang="vi" class="lx">Chọn gói này</span><span data-lang="en">Select</span><span data-lang="ko">선택</span></button>
+        </div>
+      </div></div>
+    </div>
+    <div id="cuoi-sp" class="sub-panel" style="display:none">
+      <div class="cards-wrap"><div class="cards-row">
+        <div class="pkg-card" data-price="400000" data-name="Áo Dài – Cầu Hôn">
+          <div class="pkg-tier"><span data-lang="vi" class="lx">Áo Dài – Cầu Hôn</span><span data-lang="en">Ao Dai – Engagement</span><span data-lang="ko">아오자이 – 약혼</span></div>
+          <div class="pkg-price"><sup>₩</sup>400,000</div><div class="pkg-vat"><span data-lang="vi" class="lx">Chưa VAT</span><span data-lang="en">Excl.VAT</span><span data-lang="ko">VAT별도</span></div><div class="pkg-div"></div>
+          <ul class="pkg-feats">
+            <li><span data-lang="vi" class="lx">1 concept studio · 1 trang điểm · 1 kiểu tóc · 10 ảnh JPG</span><span data-lang="en">1 studio · 1 makeup · 1 hairstyle · 10 JPGs</span><span data-lang="ko">스튜디오 1개 · 메이크업 · 헤어 · 10장</span></li>
+            <li><span data-lang="vi" class="lx">1 bộ Áo Dài nam & nữ · 1 nhiếp ảnh gia · 1 trợ lý · 2 ảnh lớn 60×90cm</span><span data-lang="en">1 Ao Dai set (couple) · 1 photographer · 2 large prints 60×90cm</span><span data-lang="ko">아오자이 세트 · 사진작가 · 대형인화 2장</span></li>
+          </ul>
+          <button class="pkg-sel-btn" onclick="selectPkg(this)"><span data-lang="vi" class="lx">Chọn gói này</span><span data-lang="en">Select</span><span data-lang="ko">선택</span></button>
+        </div>
+        <div class="pkg-card" data-price="750000" data-name="Ngoại Cảnh Busan">
+          <div class="pkg-badge">Outdoor</div>
+          <div class="pkg-tier"><span data-lang="vi" class="lx">Ngoại Cảnh Busan</span><span data-lang="en">Outdoor Busan</span><span data-lang="ko">부산 야외</span></div>
+          <div class="pkg-price"><sup>₩</sup>750,000</div><div class="pkg-vat"><span data-lang="vi" class="lx">Chưa VAT</span><span data-lang="en">Excl.VAT</span><span data-lang="ko">VAT별도</span></div><div class="pkg-div"></div>
+          <ul class="pkg-feats">
+            <li><span data-lang="vi" class="lx">1 địa điểm ngoại cảnh trong Busan · 1 trang điểm · 1 kiểu tóc · 10 ảnh JPG</span><span data-lang="en">1 outdoor Busan location · 1 makeup · 1 hairstyle · 10 JPGs</span><span data-lang="ko">부산 야외 1곳 · 메이크업 · 헤어 · 10장</span></li>
+            <li><span data-lang="vi" class="lx">1 váy cơ bản · 1 vest · 1 bộ tự chuẩn bị · 1 nhiếp ảnh gia · 1 trợ lý · Ảnh lớn 50×75cm</span><span data-lang="en">1 basic dress · 1 vest · self-prepared · 1 photographer · large print 50×75cm</span><span data-lang="ko">기본 드레스 1벌 · 베스트 · 자체 준비 · 사진작가 · 대형인화</span></li>
+          </ul>
+          <button class="pkg-sel-btn" onclick="selectPkg(this)"><span data-lang="vi" class="lx">Chọn gói này</span><span data-lang="en">Select</span><span data-lang="ko">선택</span></button>
+        </div>
+        <div class="pkg-card" data-price="350000" data-name="Couple Studio">
+          <div class="pkg-tier"><span data-lang="vi" class="lx">Couple Studio</span><span data-lang="en">Couple Studio</span><span data-lang="ko">커플 스튜디오</span></div>
+          <div class="pkg-price"><sup>₩</sup>350,000</div><div class="pkg-vat"><span data-lang="vi" class="lx">Chưa VAT</span><span data-lang="en">Excl.VAT</span><span data-lang="ko">VAT별도</span></div><div class="pkg-div"></div>
+          <ul class="pkg-feats">
+            <li><span data-lang="vi" class="lx">1 concept studio · 1 trang điểm · 1 kiểu tóc · 10 ảnh JPG</span><span data-lang="en">1 studio · 1 makeup · 1 hairstyle · 10 JPGs</span><span data-lang="ko">스튜디오 1개 · 메이크업 · 헤어 · 10장</span></li>
+            <li><span data-lang="vi" class="lx">1 bộ trang phục nữ · 1 bộ trang phục nam · 1 nhiếp ảnh gia · 1 trợ lý · Không có in ấn</span><span data-lang="en">1 female outfit · 1 male outfit · 1 photographer · no prints</span><span data-lang="ko">여성의상 · 남성의상 · 사진작가 · 인쇄물 없음</span></li>
+          </ul>
+          <button class="pkg-sel-btn" onclick="selectPkg(this)"><span data-lang="vi" class="lx">Chọn gói này</span><span data-lang="en">Select</span><span data-lang="ko">선택</span></button>
+        </div>
+      </div></div>
+    </div>
+    <!-- WEDDING ADDONS -->
+    <div class="addons-wrap" id="addons-cuoi">
+      <div class="addons-title"><span data-lang="vi" class="lx">Dịch vụ thêm — Gói Cưới</span><span data-lang="en">Add-ons — Wedding</span><span data-lang="ko">추가 서비스 — 웨딩</span></div>
+      <div class="addons-sub"><span data-lang="vi" class="lx">Điều chỉnh số lượng để tính tổng giá ước tính</span><span data-lang="en">Adjust quantity to calculate estimated total</span><span data-lang="ko">수량을 조절하여 예상 총액을 계산하세요</span></div>
+      <div class="addons-grid" id="ag-cuoi">
+        <!-- addon items injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ CÁ NHÂN ═══ -->
+  <div id="svc-canhan" class="svc-panel" style="display:none">
+    <div class="cards-wrap"><div class="cards-row">
+      <div class="pkg-card" data-price="150000" data-name="Cá Nhân – Ưu đãi thường">
+        <div class="pkg-tier"><span data-lang="vi" class="lx">Ưu Đãi Thường</span><span data-lang="en">Regular</span><span data-lang="ko">일반</span></div>
+        <div class="pkg-price"><sup>₩</sup>150,000</div><div class="pkg-vat"><span data-lang="vi" class="lx">Chưa VAT</span><span data-lang="en">Excl.VAT</span><span data-lang="ko">VAT별도</span></div><div class="pkg-div"></div>
+        <ul class="pkg-feats">
+          <li><span data-lang="vi" class="lx">1 phòng studio đơn giản · 1 kiểu makeup · 1 kiểu tóc</span><span data-lang="en">1 plain studio room · 1 makeup · 1 hairstyle</span><span data-lang="ko">스튜디오 1개 (단순) · 메이크업 · 헤어</span></li>
+          <li><span data-lang="vi" class="lx">1 set trang phục · 10 file JPG · 1 nhân viên chụp hình</span><span data-lang="en">1 outfit set · 10 JPG files · 1 photographer</span><span data-lang="ko">의상 1세트 · 10장 · 사진작가 1명</span></li>
+          <li><span data-lang="vi" class="lx">Không có sản phẩm in ấn</span><span data-lang="en">No printed products</span><span data-lang="ko">인쇄물 없음</span></li>
+        </ul>
+        <button class="pkg-sel-btn" onclick="selectPkg(this)"><span data-lang="vi" class="lx">Chọn gói này</span><span data-lang="en">Select</span><span data-lang="ko">선택</span></button>
+      </div>
+      <div class="pkg-card" data-price="200000" data-name="Cá Nhân – Chân Dung">
+        <div class="pkg-badge">Portrait</div>
+        <div class="pkg-tier"><span data-lang="vi" class="lx">Chân Dung</span><span data-lang="en">Portrait</span><span data-lang="ko">인물 촬영</span></div>
+        <div class="pkg-price"><sup>₩</sup>200,000</div><div class="pkg-vat"><span data-lang="vi" class="lx">Chưa VAT</span><span data-lang="en">Excl.VAT</span><span data-lang="ko">VAT별도</span></div><div class="pkg-div"></div>
+        <ul class="pkg-feats">
+          <li><span data-lang="vi" class="lx">1 phòng studio (nửa người trở lên / tập trung khuôn mặt)</span><span data-lang="en">1 studio (half body / face focus)</span><span data-lang="ko">스튜디오 1개 (상반신 / 얼굴 집중)</span></li>
+          <li><span data-lang="vi" class="lx">1 kiểu makeup · 1 kiểu tóc · 1 set trang phục · 10 file JPG</span><span data-lang="en">1 makeup · 1 hairstyle · 1 outfit · 10 JPGs</span><span data-lang="ko">메이크업 · 헤어 · 의상 1세트 · 10장</span></li>
+          <li><span data-lang="vi" class="lx">1 nhân viên chụp hình · 1 nhân viên take care · Không có in ấn</span><span data-lang="en">1 photographer · 1 care staff · No prints</span><span data-lang="ko">사진작가 · 케어 1명 · 인쇄물 없음</span></li>
+        </ul>
+        <button class="pkg-sel-btn" onclick="selectPkg(this)"><span data-lang="vi" class="lx">Chọn gói này</span><span data-lang="en">Select</span><span data-lang="ko">선택</span></button>
+      </div>
+      <div class="pkg-card" data-price="250000" data-name="Cá Nhân – Đơn Nữ">
+        <div class="pkg-tier"><span data-lang="vi" class="lx">Đơn Nữ</span><span data-lang="en">Solo Female</span><span data-lang="ko">단독 여성</span></div>
+        <div class="pkg-price"><sup>₩</sup>250,000</div><div class="pkg-vat"><span data-lang="vi" class="lx">Chưa VAT</span><span data-lang="en">Excl.VAT</span><span data-lang="ko">VAT별도</span></div><div class="pkg-div"></div>
+        <ul class="pkg-feats">
+          <li><span data-lang="vi" class="lx">1 phòng studio (setup concept theo yêu cầu)</span><span data-lang="en">1 studio (custom concept setup)</span><span data-lang="ko">스튜디오 1개 (맞춤 콘셉트)</span></li>
+          <li><span data-lang="vi" class="lx">1 kiểu makeup · 1 kiểu tóc · 1 set trang phục · 10 file JPG</span><span data-lang="en">1 makeup · 1 hairstyle · 1 outfit · 10 JPGs</span><span data-lang="ko">메이크업 · 헤어 · 의상 1세트 · 10장</span></li>
+          <li><span data-lang="vi" class="lx">1 nhân viên chụp hình · 1 nhân viên take care · Không có in ấn</span><span data-lang="en">1 photographer · 1 care staff · No prints</span><span data-lang="ko">사진작가 · 케어 1명 · 인쇄물 없음</span></li>
+        </ul>
+        <button class="pkg-sel-btn" onclick="selectPkg(this)"><span data-lang="vi" class="lx">Chọn gói này</span><span data-lang="en">Select</span><span data-lang="ko">선택</span></button>
+      </div>
+    </div></div>
+    <div class="addons-wrap"><div class="addons-title"><span data-lang="vi" class="lx">Dịch vụ thêm — Cá Nhân</span><span data-lang="en">Add-ons — Personal</span><span data-lang="ko">추가 서비스 — 개인</span></div><div class="addons-sub"><span data-lang="vi" class="lx">Điều chỉnh số lượng để tính tổng giá ước tính</span><span data-lang="en">Adjust quantity to calculate estimated total</span><span data-lang="ko">수량을 조절하여 예상 총액을 계산하세요</span></div><div class="addons-grid" id="ag-canhan"></div></div>
+  </div>
+
+  <!-- ═══ GIA ĐÌNH ═══ -->
+  <div id="svc-giadinh" class="svc-panel" style="display:none">
+    <div class="cards-wrap"><div class="cards-row">
+      <div class="pkg-card" data-price="250000" data-name="Gia Đình – Ưu đãi thường">
+        <div class="pkg-tier"><span data-lang="vi" class="lx">Ưu Đãi Thường</span><span data-lang="en">Regular</span><span data-lang="ko">일반</span></div>
+        <div class="pkg-price"><sup>₩</sup>250,000</div><div class="pkg-vat"><span data-lang="vi" class="lx">Chưa VAT</span><span data-lang="en">Excl.VAT</span><span data-lang="ko">VAT별도</span></div><div class="pkg-div"></div>
+        <ul class="pkg-feats">
+          <li><span data-lang="vi" class="lx">1 phòng studio (phông trơn, đơn giản)</span><span data-lang="en">1 studio room (plain backdrop)</span><span data-lang="ko">스튜디오 1개 (단순 배경)</span></li>
+          <li><span data-lang="vi" class="lx">1 kiểu makeup · 1 kiểu tóc · 1 set trang phục (Bố mẹ con) · 10 file JPG</span><span data-lang="en">1 makeup · 1 hairstyle · 1 family outfit set · 10 JPGs</span><span data-lang="ko">메이크업 · 헤어 · 가족 의상 1세트 · 10장</span></li>
+          <li><span data-lang="vi" class="lx">1 nhân viên chụp hình · 1 nhân viên take care · Không có in ấn</span><span data-lang="en">1 photographer · 1 care staff · No prints</span><span data-lang="ko">사진작가 · 케어 1명 · 인쇄물 없음</span></li>
+        </ul>
+        <button class="pkg-sel-btn" onclick="selectPkg(this)"><span data-lang="vi" class="lx">Chọn gói này</span><span data-lang="en">Select</span><span data-lang="ko">선택</span></button>
+      </div>
+      <div class="pkg-card" data-price="300000" data-name="Gia Đình & Bầu – Chồng Con">
+        <div class="pkg-badge">Family+</div>
+        <div class="pkg-tier"><span data-lang="vi" class="lx">Gia Đình & Bầu – Chồng Con</span><span data-lang="en">Family & Maternity</span><span data-lang="ko">가족 & 만삭</span></div>
+        <div class="pkg-price"><sup>₩</sup>300,000</div><div class="pkg-vat"><span data-lang="vi" class="lx">Chưa VAT</span><span data-lang="en">Excl.VAT</span><span data-lang="ko">VAT별도</span></div><div class="pkg-div"></div>
+        <ul class="pkg-feats">
+          <li><span data-lang="vi" class="lx">1-2 phòng studio (36 tuần trở lên, thu phí riêng)</span><span data-lang="en">1-2 studio rooms (36 weeks+, separate fee)</span><span data-lang="ko">스튜디오 1-2개 (36주 이상, 별도 요금)</span></li>
+          <li><span data-lang="vi" class="lx">1 kiểu makeup · 1 kiểu tóc · 1 set trang phục (Bố mẹ con) · 10 file JPG · 2 ảnh in bàn 13×18cm</span><span data-lang="en">1 makeup · hairstyle · family outfit · 10 JPGs · 2 table prints 13×18cm</span><span data-lang="ko">메이크업 · 헤어 · 의상 · 10장 · 탁상사진 2장</span></li>
+          <li><span data-lang="vi" class="lx">1 nhân viên chụp hình · 1 nhân viên take care</span><span data-lang="en">1 photographer · 1 care staff</span><span data-lang="ko">사진작가 · 케어 1명</span></li>
+        </ul>
+        <button class="pkg-sel-btn" onclick="selectPkg(this)"><span data-lang="vi" class="lx">Chọn gói này</span><span data-lang="en">Select</span><span data-lang="ko">선택</span></button>
+      </div>
+      <div class="pkg-card" data-price="200000" data-name="Bầu Đơn">
+        <div class="pkg-tier"><span data-lang="vi" class="lx">Bầu Đơn</span><span data-lang="en">Solo Maternity</span><span data-lang="ko">단독 만삭</span></div>
+        <div class="pkg-price"><sup>₩</sup>200,000</div><div class="pkg-vat"><span data-lang="vi" class="lx">Chưa VAT</span><span data-lang="en">Excl.VAT</span><span data-lang="ko">VAT별도</span></div><div class="pkg-div"></div>
+        <ul class="pkg-feats">
+          <li><span data-lang="vi" class="lx">1 phòng chụp studio (setup concept theo yêu cầu)</span><span data-lang="en">1 studio room (custom concept)</span><span data-lang="ko">스튜디오 1개 (맞춤 콘셉트)</span></li>
+          <li><span data-lang="vi" class="lx">1 kiểu makeup · 1 kiểu tóc · 1 set trang phục (mẹ bầu) · 10 file JPG</span><span data-lang="en">1 makeup · 1 hairstyle · maternity outfit · 10 JPGs</span><span data-lang="ko">메이크업 · 헤어 · 만삭 의상 · 10장</span></li>
+          <li><span data-lang="vi" class="lx">1 nhân viên chụp hình · 1 nhân viên take care · Không có in ấn</span><span data-lang="en">1 photographer · 1 care staff · No prints</span><span data-lang="ko">사진작가 · 케어 1명 · 인쇄물 없음</span></li>
+        </ul>
+        <button class="pkg-sel-btn" onclick="selectPkg(this)"><span data-lang="vi" class="lx">Chọn gói này</span><span data-lang="en">Select</span><span data-lang="ko">선택</span></button>
+      </div>
+    </div></div>
+    <div class="addons-wrap"><div class="addons-title"><span data-lang="vi" class="lx">Dịch vụ thêm — Gia Đình</span><span data-lang="en">Add-ons — Family</span><span data-lang="ko">추가 서비스 — 가족</span></div><div class="addons-sub"><span data-lang="vi" class="lx">Điều chỉnh số lượng để tính tổng giá ước tính</span><span data-lang="en">Adjust quantity to calculate estimated total</span><span data-lang="ko">수량을 조절하여 예상 총액을 계산하세요</span></div><div class="addons-grid" id="ag-giadinh"></div></div>
+  </div>
+
+  <!-- ═══ HANBOK ═══ -->
+  <div id="svc-hanbok" class="svc-panel" style="display:none">
+    <div class="cards-wrap"><div class="cards-row">
+      <div class="pkg-card" data-price="350000" data-name="Hanbok – Ngoại Cảnh Cặp Đôi">
+        <div class="pkg-tier"><span data-lang="vi" class="lx">Ngoại Cảnh Cặp Đôi</span><span data-lang="en">Outdoor Couple</span><span data-lang="ko">야외 커플</span></div>
+        <div class="pkg-price"><sup>₩</sup>350,000</div><div class="pkg-vat"><span data-lang="vi" class="lx">Chưa VAT</span><span data-lang="en">Excl.VAT</span><span data-lang="ko">VAT별도</span></div><div class="pkg-div"></div>
+        <ul class="pkg-feats">
+          <li><span data-lang="vi" class="lx">1 địa điểm ngoại cảnh studio chỉ định</span><span data-lang="en">1 outdoor location (studio-designated)</span><span data-lang="ko">야외 장소 1곳 (스튜디오 지정)</span></li>
+          <li><span data-lang="vi" class="lx">1 kiểu makeup · 1 kiểu tóc · 1 set nam nữ · 10 file JPG</span><span data-lang="en">1 makeup · 1 hairstyle · 1 couple set · 10 JPGs</span><span data-lang="ko">메이크업 · 헤어 · 남녀 1세트 · 10장</span></li>
+          <li><span data-lang="vi" class="lx">1 thợ chụp hình · 1 take care · Không có in ấn</span><span data-lang="en">1 photographer · 1 care staff · No prints</span><span data-lang="ko">사진작가 · 케어 1명 · 인쇄물 없음</span></li>
+        </ul>
+        <button class="pkg-sel-btn" onclick="selectPkg(this)"><span data-lang="vi" class="lx">Chọn gói này</span><span data-lang="en">Select</span><span data-lang="ko">선택</span></button>
+      </div>
+      <div class="pkg-card" data-price="300000" data-name="Hanbok – Studio Cặp Đôi">
+        <div class="pkg-badge" style="background:var(--gold);color:var(--dark);">Studio</div>
+        <div class="pkg-tier"><span data-lang="vi" class="lx">Studio Cặp Đôi</span><span data-lang="en">Studio Couple</span><span data-lang="ko">스튜디오 커플</span></div>
+        <div class="pkg-price"><sup>₩</sup>300,000</div><div class="pkg-vat"><span data-lang="vi" class="lx">Chưa VAT</span><span data-lang="en">Excl.VAT</span><span data-lang="ko">VAT별도</span></div><div class="pkg-div"></div>
+        <ul class="pkg-feats">
+          <li><span data-lang="vi" class="lx">1 phòng chụp studio</span><span data-lang="en">1 studio room</span><span data-lang="ko">스튜디오 1개</span></li>
+          <li><span data-lang="vi" class="lx">1 kiểu makeup · 1 kiểu tóc · 1 set nam nữ · 10 file JPG</span><span data-lang="en">1 makeup · 1 hairstyle · 1 couple set · 10 JPGs</span><span data-lang="ko">메이크업 · 헤어 · 남녀 1세트 · 10장</span></li>
+          <li><span data-lang="vi" class="lx">1 thợ chụp hình · 1 take care · Không có in ấn</span><span data-lang="en">1 photographer · 1 care · No prints</span><span data-lang="ko">사진작가 · 케어 1명 · 인쇄물 없음</span></li>
+        </ul>
+        <button class="pkg-sel-btn" onclick="selectPkg(this)"><span data-lang="vi" class="lx">Chọn gói này</span><span data-lang="en">Select</span><span data-lang="ko">선택</span></button>
+      </div>
+      <div class="pkg-card" data-price="250000" data-name="Hanbok – Đơn Nữ">
+        <div class="pkg-tier"><span data-lang="vi" class="lx">Đơn Nữ</span><span data-lang="en">Solo Female</span><span data-lang="ko">단독 여성</span></div>
+        <div class="pkg-price"><sup>₩</sup>250,000</div><div class="pkg-vat"><span data-lang="vi" class="lx">Chưa VAT</span><span data-lang="en">Excl.VAT</span><span data-lang="ko">VAT별도</span></div><div class="pkg-div"></div>
+        <ul class="pkg-feats">
+          <li><span data-lang="vi" class="lx">1 phòng studio hoặc địa điểm ngoại cảnh</span><span data-lang="en">1 studio or outdoor location</span><span data-lang="ko">스튜디오 또는 야외 1곳</span></li>
+          <li><span data-lang="vi" class="lx">1 kiểu makeup · 1 kiểu tóc · 1 set đơn nữ · 10 file JPG</span><span data-lang="en">1 makeup · 1 hairstyle · 1 solo female set · 10 JPGs</span><span data-lang="ko">메이크업 · 헤어 · 여성 1세트 · 10장</span></li>
+          <li><span data-lang="vi" class="lx">1 thợ chụp hình · 1 take care · Không có in ấn</span><span data-lang="en">1 photographer · 1 care · No prints</span><span data-lang="ko">사진작가 · 케어 1명 · 인쇄물 없음</span></li>
+        </ul>
+        <button class="pkg-sel-btn" onclick="selectPkg(this)"><span data-lang="vi" class="lx">Chọn gói này</span><span data-lang="en">Select</span><span data-lang="ko">선택</span></button>
+      </div>
+    </div></div>
+    <div class="addons-wrap"><div class="addons-title"><span data-lang="vi" class="lx">Dịch vụ thêm — Hanbok / SsangHy</span><span data-lang="en">Add-ons — Hanbok / SsangHy</span><span data-lang="ko">추가 서비스 — 한복 / SsangHy</span></div><div class="addons-sub"><span data-lang="vi" class="lx">Giá thuê hanbok tính riêng. Điều chỉnh số lượng để ước tính.</span><span data-lang="en">Hanbok rental priced separately. Adjust qty to estimate.</span><span data-lang="ko">한복 대여 별도 요금. 수량을 조절하여 예상 금액을 확인하세요.</span></div><div class="addons-grid" id="ag-hanbok"></div></div>
+  </div>
+
+  <!-- ═══ ĐẶC BIỆT ═══ -->
+  <div id="svc-dacbiet" class="svc-panel" style="display:none">
+    <div class="cards-wrap"><div class="cards-row">
+      <div class="pkg-card" data-price="400000" data-name="Áo Dài – Đặc Biệt">
+        <div class="pkg-tier"><span data-lang="vi" class="lx">Áo Dài</span><span data-lang="en">Ao Dai</span><span data-lang="ko">아오자이</span></div>
+        <div class="pkg-price"><sup>₩</sup>400,000</div><div class="pkg-vat"><span data-lang="vi" class="lx">Chưa VAT</span><span data-lang="en">Excl.VAT</span><span data-lang="ko">VAT별도</span></div><div class="pkg-div"></div>
+        <ul class="pkg-feats">
+          <li><span data-lang="vi" class="lx">1 concept studio · 1 trang điểm · 1 kiểu tóc · 10 ảnh JPG</span><span data-lang="en">1 studio · 1 makeup · 1 hairstyle · 10 JPGs</span><span data-lang="ko">스튜디오 1개 · 메이크업 · 헤어 · 10장</span></li>
+          <li><span data-lang="vi" class="lx">1 bộ Áo Dài nam & nữ · 1 nhiếp ảnh gia · 1 trợ lý · 2 ảnh lớn 60×90cm</span><span data-lang="en">1 Ao Dai couple set · 1 photographer · 2 large prints 60×90cm</span><span data-lang="ko">아오자이 세트 · 사진작가 · 대형인화 2장</span></li>
+        </ul>
+        <button class="pkg-sel-btn" onclick="selectPkg(this)"><span data-lang="vi" class="lx">Chọn gói này</span><span data-lang="en">Select</span><span data-lang="ko">선택</span></button>
+      </div>
+      <div class="pkg-card" data-price="750000" data-name="Ngoại Cảnh Busan – Đặc Biệt">
+        <div class="pkg-badge">Outdoor</div>
+        <div class="pkg-tier"><span data-lang="vi" class="lx">Ngoại Cảnh Busan</span><span data-lang="en">Outdoor Busan</span><span data-lang="ko">부산 야외</span></div>
+        <div class="pkg-price"><sup>₩</sup>750,000</div><div class="pkg-vat"><span data-lang="vi" class="lx">Chưa VAT</span><span data-lang="en">Excl.VAT</span><span data-lang="ko">VAT별도</span></div><div class="pkg-div"></div>
+        <ul class="pkg-feats">
+          <li><span data-lang="vi" class="lx">1 địa điểm ngoại cảnh Busan · 1 trang điểm · 1 kiểu tóc · 10 ảnh JPG</span><span data-lang="en">1 outdoor Busan · 1 makeup · 1 hairstyle · 10 JPGs</span><span data-lang="ko">부산 야외 1곳 · 메이크업 · 헤어 · 10장</span></li>
+          <li><span data-lang="vi" class="lx">1 váy cơ bản · 1 vest · 1 bộ tự chuẩn bị · Ảnh lớn 50×75cm</span><span data-lang="en">1 basic dress · 1 vest · self-prepared · Large print 50×75cm</span><span data-lang="ko">기본 드레스 · 베스트 · 자체 준비 · 대형인화</span></li>
+        </ul>
+        <button class="pkg-sel-btn" onclick="selectPkg(this)"><span data-lang="vi" class="lx">Chọn gói này</span><span data-lang="en">Select</span><span data-lang="ko">선택</span></button>
+      </div>
+      <div class="pkg-card" data-price="350000" data-name="Couple Studio – Đặc Biệt">
+        <div class="pkg-tier"><span data-lang="vi" class="lx">Couple Studio</span><span data-lang="en">Couple Studio</span><span data-lang="ko">커플 스튜디오</span></div>
+        <div class="pkg-price"><sup>₩</sup>350,000</div><div class="pkg-vat"><span data-lang="vi" class="lx">Chưa VAT</span><span data-lang="en">Excl.VAT</span><span data-lang="ko">VAT별도</span></div><div class="pkg-div"></div>
+        <ul class="pkg-feats">
+          <li><span data-lang="vi" class="lx">1 concept studio · 1 trang điểm · 1 kiểu tóc · 10 ảnh JPG</span><span data-lang="en">1 studio · 1 makeup · 1 hairstyle · 10 JPGs</span><span data-lang="ko">스튜디오 1개 · 메이크업 · 헤어 · 10장</span></li>
+          <li><span data-lang="vi" class="lx">1 bộ trang phục nữ · 1 bộ trang phục nam · 1 nhiếp ảnh gia · 1 trợ lý · Không có in ấn</span><span data-lang="en">Female & male outfit · 1 photographer · no prints</span><span data-lang="ko">여성의상 · 남성의상 · 사진작가 · 인쇄물 없음</span></li>
+        </ul>
+        <button class="pkg-sel-btn" onclick="selectPkg(this)"><span data-lang="vi" class="lx">Chọn gói này</span><span data-lang="en">Select</span><span data-lang="ko">선택</span></button>
+      </div>
+    </div></div>
+    <div class="addons-wrap"><div class="addons-title"><span data-lang="vi" class="lx">Dịch vụ thêm — Đặc Biệt</span><span data-lang="en">Add-ons — Special</span><span data-lang="ko">추가 서비스 — 특별</span></div><div class="addons-sub"><span data-lang="vi" class="lx">Điều chỉnh số lượng để tính tổng giá ước tính</span><span data-lang="en">Adjust quantity to calculate estimated total</span><span data-lang="ko">수량을 조절하여 예상 총액을 계산하세요</span></div><div class="addons-grid" id="ag-dacbiet"></div></div>
+  </div>
+</section>
+
+<!-- PRINT -->
+<section class="print-section" id="prints">
+  <div class="print-inner">
+    <div class="sec-eye"><span data-lang="vi" class="lx">In ấn</span><span data-lang="en">Print Products</span><span data-lang="ko">인쇄 제품</span></div>
+    <h2 class="serif"><span data-lang="vi" class="lx">Bảng Giá <em>In Ấn</em></span><span data-lang="en">Print <em>Price List</em></span><span data-lang="ko">인쇄 <em>가격표</em></span></h2>
+    <div class="print-tabs">
+      <button class="print-tab active" onclick="showPrint('studio',this)"><span data-lang="vi" class="lx">Khách San Studio</span><span data-lang="en">San Studio Clients</span><span data-lang="ko">산스튜디오 고객</span></button>
+      <button class="print-tab" onclick="showPrint('ngoai',this)"><span data-lang="vi" class="lx">Khách Ngoài</span><span data-lang="en">External Clients</span><span data-lang="ko">외부 고객</span></button>
+      <button class="print-tab" onclick="showPrint('nangcap',this)"><span data-lang="vi" class="lx">Nâng Cấp Size</span><span data-lang="en">Upgrade Sizes</span><span data-lang="ko">사이즈 업그레이드</span></button>
+    </div>
+    <div id="print-studio">
+      <table class="ptable"><thead><tr><th><span data-lang="vi" class="lx">Kích cỡ</span><span data-lang="en">Size</span><span data-lang="ko">사이즈</span></th><th><span data-lang="vi" class="lx">Giá</span><span data-lang="en">Price</span><span data-lang="ko">가격</span></th></tr></thead>
+      <tbody>
+        <tr><td>Ảnh bàn 13×18 cm</td><td class="pc">₩15,000</td></tr>
+        <tr><td>Ảnh vừa 40×50 cm</td><td class="pc">₩60,000</td></tr>
+        <tr><td>Ảnh phòng lớn 50×75 cm</td><td class="pc">₩100,000</td></tr>
+        <tr><td>Ảnh phòng big 60×90 cm</td><td class="pc">₩150,000</td></tr>
+        <tr><td>Ảnh phòng max 60×120 cm</td><td class="pc">₩220,000</td></tr>
+        <tr><td><span data-lang="vi" class="lx">Album tiêu chuẩn (15-30 trang)</span><span data-lang="en">Standard Album (15-30 pages)</span><span data-lang="ko">스탠다드 앨범</span></td><td class="pc">₩150,000</td></tr>
+        <tr><td><span data-lang="vi" class="lx">Album cao cấp (15-30 trang + bìa)</span><span data-lang="en">Premium Album (15-30 pages + cover)</span><span data-lang="ko">프리미엄 앨범</span></td><td class="pc">₩200,000</td></tr>
+      </tbody></table>
+    </div>
+    <div id="print-ngoai" style="display:none">
+      <table class="ptable"><thead><tr><th><span data-lang="vi" class="lx">Kích cỡ</span><span data-lang="en">Size</span><span data-lang="ko">사이즈</span></th><th><span data-lang="vi" class="lx">Giá</span><span data-lang="en">Price</span><span data-lang="ko">가격</span></th></tr></thead>
+      <tbody>
+        <tr><td>Ảnh bàn 13×18 cm</td><td class="pc">₩30,000</td></tr>
+        <tr><td>Ảnh vừa 40×50 cm</td><td class="pc">₩90,000</td></tr>
+        <tr><td>Ảnh phòng lớn 50×75 cm</td><td class="pc">₩130,000</td></tr>
+        <tr><td>Ảnh phòng big 60×90 cm</td><td class="pc">₩180,000</td></tr>
+        <tr><td>Ảnh phòng max 60×120 cm</td><td class="pc">₩270,000</td></tr>
+        <tr><td><span data-lang="vi" class="lx">Album tiêu chuẩn</span><span data-lang="en">Standard Album</span><span data-lang="ko">스탠다드 앨범</span></td><td class="pc">₩200,000</td></tr>
+        <tr><td><span data-lang="vi" class="lx">Album cao cấp</span><span data-lang="en">Premium Album</span><span data-lang="ko">프리미엄 앨범</span></td><td class="pc">₩250,000</td></tr>
+      </tbody></table>
+    </div>
+    <div id="print-nangcap" style="display:none">
+      <table class="ptable"><thead><tr>
+        <th><span data-lang="vi" class="lx">Size gốc theo gói</span><span data-lang="en">Base size</span><span data-lang="ko">기본 사이즈</span></th>
+        <th><span data-lang="vi" class="lx">Giá gốc</span><span data-lang="en">Base price</span><span data-lang="ko">기본 가격</span></th>
+        <th><span data-lang="vi" class="lx">Giá thêm (lên size tiếp)</span><span data-lang="en">Upgrade fee</span><span data-lang="ko">업그레이드</span></th>
+      </tr></thead>
+      <tbody>
+        <tr><td>13×18</td><td class="pc">₩15,000</td><td class="pe">+₩45,000 → 40×50</td></tr>
+        <tr><td>40×50</td><td class="pc">₩60,000</td><td class="pe">+₩40,000 → 50×75</td></tr>
+        <tr><td>50×75</td><td class="pc">₩100,000</td><td class="pe">+₩50,000 → 60×90</td></tr>
+        <tr><td>60×90</td><td class="pc">₩150,000</td><td class="pe">+₩70,000 → 60×120</td></tr>
+        <tr><td>60×120</td><td class="pc">₩220,000</td><td class="pe"><span data-lang="vi" class="lx">Không thể nâng cấp</span><span data-lang="en">Max size</span><span data-lang="ko">최대 사이즈</span></td></tr>
+        <tr><td><span data-lang="vi" class="lx">Album tiêu chuẩn</span><span data-lang="en">Standard Album</span><span data-lang="ko">스탠다드 앨범</span></td><td class="pc">₩150,000</td><td class="pe">+₩50,000 → <span data-lang="vi" class="lx">Cao cấp</span><span data-lang="en">Premium</span><span data-lang="ko">프리미엄</span></td></tr>
+        <tr><td><span data-lang="vi" class="lx">Album cao cấp</span><span data-lang="en">Premium Album</span><span data-lang="ko">프리미엄 앨범</span></td><td class="pc">₩200,000</td><td class="pe"><span data-lang="vi" class="lx">Không thể nâng cấp</span><span data-lang="en">Max tier</span><span data-lang="ko">최고 등급</span></td></tr>
+      </tbody></table>
+    </div>
+    <p style="font-size:11px;color:var(--text-dim);margin-top:14px;font-style:italic;">
+      <span data-lang="vi" class="lx">* Nếu in ảnh sau buổi chụp, giá áp dụng theo bảng giá hiện hành, không theo giá chiết khấu.</span>
+      <span data-lang="en">* Prints ordered after the shoot are charged at current listed rates, not discounted rates.</span>
+      <span data-lang="ko">* 촬영 후 인쇄 주문 시 현행 가격 적용 (할인가 미적용).</span>
+    </p>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section" id="process">
+  <div class="process-inner">
+    <div class="sec-eye"><span data-lang="vi" class="lx">Quy trình</span><span data-lang="en">How It Works</span><span data-lang="ko">예약 과정</span></div>
+    <h2 class="serif"><span data-lang="vi" class="lx">Quy Trình <em>Đặt Lịch</em></span><span data-lang="en">Booking <em>Process</em></span><span data-lang="ko">예약 <em>프로세스</em></span></h2>
+    <div class="process-steps">
+      <div class="step reveal"><div class="step-num">01</div><h3 data-lang="vi" class="lx">Tham khảo gói</h3><h3 data-lang="en">Choose Package</h3><h3 data-lang="ko">패키지 선택</h3><p data-lang="vi" class="lx">Xem các gói trên trang này hoặc liên hệ tư vấn trực tiếp.</p><p data-lang="en">Browse packages here or contact us for direct consultation.</p><p data-lang="ko">이 페이지에서 패키지를 확인하거나 직접 상담 요청.</p></div>
+      <div class="step reveal" style="transition-delay:.1s"><div class="step-num">02</div><h3 data-lang="vi" class="lx">Chốt & tư vấn</h3><h3 data-lang="en">Confirm & Consult</h3><h3 data-lang="ko">확정 & 상담</h3><p data-lang="vi" class="lx">Đội ngũ tư vấn chi tiết, gửi hợp đồng để bạn xem xét.</p><p data-lang="en">Our team provides consultation and sends the contract.</p><p data-lang="ko">상담 후 계약서 안내.</p></div>
+      <div class="step reveal" style="transition-delay:.2s"><div class="step-num">03</div><h3 data-lang="vi" class="lx">Xác nhận đặt lịch</h3><h3 data-lang="en">Official Booking</h3><h3 data-lang="ko">공식 예약 확정</h3><p data-lang="vi" class="lx">Đồng ý hợp đồng và đặt cọc lần 1 — xác nhận lịch chính thức.</p><p data-lang="en">Agree to contract and pay deposit to confirm schedule.</p><p data-lang="ko">계약 동의 후 1차 계약금 납부 — 일정 확정.</p></div>
+      <div class="step reveal" style="transition-delay:.3s"><div class="step-num">04</div><h3 data-lang="vi" class="lx">Nhắc lịch & hỗ trợ</h3><h3 data-lang="en">Support & Shoot</h3><h3 data-lang="ko">리마인드 & 촬영</h3><p data-lang="vi" class="lx">1 ngày trước xác nhận lại. Nhóm chat với care staff hỗ trợ xuyên suốt.</p><p data-lang="en">Day-before reconfirmation. Chat group with care staff for full support.</p><p data-lang="ko">하루 전 재확인. 케어 담당 포함 채팅방으로 지원.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="sec-eye" style="justify-content:center;margin-bottom:14px;"><span data-lang="vi" class="lx">Liên hệ</span><span data-lang="en">Contact</span><span data-lang="ko">연락처</span></div>
+  <h2 class="serif"><span data-lang="vi" class="lx">Đặt Lịch &amp; <em>Tư Vấn</em></span><span data-lang="en">Book Your <em>Session</em></span><span data-lang="ko">예약 &amp; <em>상담</em></span></h2>
+  <div class="contact-grid">
+    <div class="contact-item"><div class="c-lbl"><span data-lang="vi" class="lx">Điện thoại</span><span data-lang="en">Phone</span><span data-lang="ko">전화</span></div><div class="c-val">010.9558.9708<br><span style="font-size:14px;opacity:.6">010.3493.5868</span></div></div>
+    <div class="contact-item"><div class="c-lbl">Email</div><div class="c-val" style="font-size:14px;">sanstudiobusan@gmail.com</div></div>
+    <div class="contact-item"><div class="c-lbl">Facebook</div><div class="c-val">San Studio</div></div>
+    <div class="contact-item"><div class="c-lbl">TikTok</div><div class="c-val" style="font-size:13px;line-height:1.8;">@sanstudio_kr<br>@sanstudio.concept<br>@sanstudiobusan<br>@ssang.hy.hanbok.b</div></div>
+    <div class="contact-item"><div class="c-lbl"><span data-lang="vi" class="lx">Địa chỉ</span><span data-lang="en">Address</span><span data-lang="ko">주소</span></div><div class="c-val" style="font-size:13px;line-height:1.8;">부산 사상구 백양대로 689 2층<br>부산 사상구 백양대로 689 2층</div></div>
+  </div>
+  <div class="contact-divider"></div>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+    <button class="btn-gold" onclick="openBook()"><span data-lang="vi" class="lx">Đặt lịch ngay</span><span data-lang="en">Book Now</span><span data-lang="ko">예약하기</span></button>
+  </div>
+</section>
+
+<!-- SOCIAL FLOAT -->
+<div class="soc-float">
+  <a href="https://www.facebook.com/meosm.meo" target="_blank" class="soc-btn" title="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+  <a href="https://m.me/meosm.meo" target="_blank" class="soc-btn" title="Messenger"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 4.975 0 11.111c0 3.497 1.745 6.616 4.472 8.652V24l4.086-2.242c1.09.301 2.246.464 3.442.464 6.626 0 12-4.974 12-11.111S18.626 0 12 0zm1.191 14.963l-3.055-3.26-5.963 3.26L10.732 8l3.131 3.259L19.752 8l-6.561 6.963z"/></svg></a>
+  <a href="https://zalo.me/+821095589708" target="_blank" class="soc-btn" title="Zalo"><span style="font-size:9px;font-weight:700;">Zalo</span></a>
+  <a href="tel:01095589708" class="soc-btn" title="Call"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-brand-name">San Studio</div>
+      <div class="footer-brand-sub">& SsangHy Hanbok</div>
+      <div class="footer-brand-tagline">Every moment, thoughtfully captured</div>
+      <div class="footer-brand-info">
+        📞 010.9558.9708 &nbsp;·&nbsp; 010.3493.5868<br>
+        ✉ sanstudiobusan@gmail.com<br>
+        📍 부산 사상구 백양대로 689 2층<br>
+        📍 부산 사상구 백양대로 689 2층<br>
+        사업자등록번호: 762-74-00583
+      </div>
+    </div>
+    <div>
+      <div class="footer-social-title">Social Media</div>
+      <div class="footer-social-grid">
+        <a href="https://www.facebook.com/meosm.meo" target="_blank" class="footer-social-link"><span>Facebook</span> San Studio</a>
+        <a href="https://www.tiktok.com/@sanstudio_kr" target="_blank" class="footer-social-link"><span>TikTok</span> @sanstudio_kr</a>
+        <a href="https://www.tiktok.com/@sanstudio.concept" target="_blank" class="footer-social-link"><span>TikTok</span> @sanstudio.concept</a>
+        <a href="https://www.tiktok.com/@sanstudiobusan" target="_blank" class="footer-social-link"><span>TikTok</span> @sanstudiobusan</a>
+        <a href="https://www.tiktok.com/@ssang.hy.hanbok.b" target="_blank" class="footer-social-link"><span>TikTok</span> @ssang.hy.hanbok.b</a>
+        <a href="mailto:sanstudiobusan@gmail.com" class="footer-social-link"><span>Email</span> sanstudiobusan@gmail.com</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 San Studio · SsangHy Hanbok · Busan, Korea</div>
+</footer>
+
+<script>
+// ── ADDON DEFINITIONS per service ──
+const ADDONS = {
+  cuoi: [
+    {vi:'Thêm 1 phòng concept',en:'+1 concept room',ko:'콘셉트룸 1개 추가',price:100000,unit:'phòng'},
+    {vi:'Thêm 1 địa điểm ngoại cảnh',en:'+1 outdoor location',ko:'야외 1곳 추가',price:300000,unit:'địa điểm'},
+    {vi:'Nâng cấp váy (Basic→Diamond)',en:'Dress upgrade Basic→Diamond',ko:'드레스 업그레이드',price:75000,unit:'bộ'},
+    {vi:'Thêm 1 kiểu tóc',en:'+1 hairstyle',ko:'헤어 1회 추가',price:30000,unit:'kiểu'},
+    {vi:'Thêm 1 layout makeup',en:'+1 makeup layout',ko:'메이크업 레이아웃 추가',price:100000,unit:'layout'},
+    {vi:'Thêm ảnh chỉnh sửa',en:'+edited photo',ko:'수정사진 추가',price:5000,unit:'ảnh'},
+    {vi:'File RAW',en:'RAW file',ko:'RAW 파일',price:2500,unit:'ảnh'},
+    {vi:'Ảnh bàn 13×18cm',en:'Table print 13×18cm',ko:'탁상사진 13×18cm',price:15000,unit:'cái'},
+    {vi:'Ảnh phòng lớn 50×75cm',en:'Large print 50×75cm',ko:'대형인화 50×75cm',price:100000,unit:'cái'},
+    {vi:'Ảnh phòng big 60×90cm',en:'Large print 60×90cm',ko:'대형인화 60×90cm',price:150000,unit:'cái'},
+    {vi:'Album tiêu chuẩn',en:'Standard album',ko:'스탠다드 앨범',price:150000,unit:'quyển'},
+    {vi:'Album cao cấp',en:'Premium album',ko:'프리미엄 앨범',price:200000,unit:'quyển'},
+    {vi:'Tự chuẩn bị trang phục nữ',en:'Self-prepared female outfit',ko:'여성 의상 자체 준비',price:-50000,unit:'set',discount:true},
+    {vi:'Tự chuẩn bị trang phục nam',en:'Self-prepared male outfit',ko:'남성 의상 자체 준비',price:-30000,unit:'set',discount:true},
+  ],
+  canhan: [
+    {vi:'Thêm 1 phòng concept',en:'+1 concept room',ko:'콘셉트룸 추가',price:100000,unit:'phòng'},
+    {vi:'Thêm 1 kiểu tóc',en:'+1 hairstyle',ko:'헤어 1회 추가',price:30000,unit:'kiểu'},
+    {vi:'Thêm trang phục nữ',en:'+female outfit',ko:'여성 의상 추가',price:50000,unit:'set'},
+    {vi:'Thêm trang phục nam',en:'+male outfit',ko:'남성 의상 추가',price:30000,unit:'set'},
+    {vi:'Thêm ảnh chỉnh sửa',en:'+edited photo',ko:'수정사진 추가',price:5000,unit:'ảnh'},
+    {vi:'File RAW',en:'RAW file',ko:'RAW 파일',price:2500,unit:'ảnh'},
+    {vi:'Ảnh bàn 13×18cm',en:'Table print 13×18cm',ko:'탁상사진',price:15000,unit:'cái'},
+    {vi:'Ảnh phòng lớn 50×75cm',en:'Large print 50×75cm',ko:'대형인화',price:100000,unit:'cái'},
+    {vi:'Album tiêu chuẩn',en:'Standard album',ko:'스탠다드 앨범',price:150000,unit:'quyển'},
+    {vi:'Tự chuẩn bị trang phục nữ',en:'Self-prepared female',ko:'여성 자체 준비',price:-20000,unit:'set',discount:true},
+    {vi:'Tự chuẩn bị trang phục nam',en:'Self-prepared male',ko:'남성 자체 준비',price:-10000,unit:'set',discount:true},
+  ],
+  giadinh: [
+    {vi:'Thêm 1 phòng concept',en:'+1 concept room',ko:'콘셉트룸 추가',price:100000,unit:'phòng'},
+    {vi:'Thêm trang phục nữ',en:'+female outfit',ko:'여성 의상 추가',price:50000,unit:'set'},
+    {vi:'Thêm trang phục nam',en:'+male outfit',ko:'남성 의상 추가',price:30000,unit:'set'},
+    {vi:'Thêm trang phục trẻ em',en:'+children outfit',ko:'어린이 의상 추가',price:20000,unit:'set'},
+    {vi:'Thêm ảnh chỉnh sửa',en:'+edited photo',ko:'수정사진 추가',price:5000,unit:'ảnh'},
+    {vi:'Ảnh bàn 13×18cm',en:'Table print 13×18cm',ko:'탁상사진',price:15000,unit:'cái'},
+    {vi:'Ảnh phòng lớn 50×75cm',en:'Large print 50×75cm',ko:'대형인화',price:100000,unit:'cái'},
+    {vi:'Album tiêu chuẩn',en:'Standard album',ko:'스탠다드 앨범',price:150000,unit:'quyển'},
+  ],
+  hanbok: [
+    {vi:'Thuê hanbok nam',en:'Hanbok rental (male)',ko:'남성 한복 대여',price:10000,unit:'bộ'},
+    {vi:'Thuê hanbok nữ',en:'Hanbok rental (female)',ko:'여성 한복 대여',price:10000,unit:'bộ'},
+    {vi:'Thuê hanbok bé',en:'Hanbok rental (child)',ko:'어린이 한복 대여',price:10000,unit:'bộ'},
+    {vi:'Phụ kiện hanbok',en:'Hanbok accessories',ko:'한복 액세서리',price:10000,unit:'set'},
+    {vi:'Makeup cơ bản hanbok',en:'Basic hanbok makeup',ko:'한복 기본 메이크업',price:50000,unit:'lần'},
+    {vi:'Kiểu tóc hanbok cơ bản',en:'Basic hanbok hairstyle',ko:'한복 기본 헤어',price:20000,unit:'kiểu'},
+    {vi:'Gói chụp 1 tiếng (200-250 ảnh RAW)',en:'1hr shoot (200-250 RAW)',ko:'1시간 촬영 패키지',price:150000,unit:'tiếng'},
+    {vi:'Ảnh bàn 13×18cm',en:'Table print 13×18cm',ko:'탁상사진',price:15000,unit:'cái'},
+    {vi:'Ảnh phòng lớn 50×75cm',en:'Large print 50×75cm',ko:'대형인화',price:100000,unit:'cái'},
+  ],
+  dacbiet: [
+    {vi:'Thêm 1 phòng concept',en:'+1 concept room',ko:'콘셉트룸 추가',price:100000,unit:'phòng'},
+    {vi:'Thêm 1 kiểu tóc',en:'+1 hairstyle',ko:'헤어 1회 추가',price:30000,unit:'kiểu'},
+    {vi:'Thêm ảnh chỉnh sửa',en:'+edited photo',ko:'수정사진 추가',price:5000,unit:'ảnh'},
+    {vi:'File RAW',en:'RAW file',ko:'RAW 파일',price:2500,unit:'ảnh'},
+    {vi:'Ảnh bàn 13×18cm',en:'Table print 13×18cm',ko:'탁상사진',price:15000,unit:'cái'},
+    {vi:'Ảnh phòng lớn 50×75cm',en:'Large print 50×75cm',ko:'대형인화',price:100000,unit:'cái'},
+    {vi:'Tự chuẩn bị trang phục',en:'Self-prepared outfit',ko:'의상 자체 준비',price:-20000,unit:'set',discount:true},
+  ],
+};
+
+// ── RENDER ADDONS ──
+function renderAddons(svc) {
+  const grid = document.getElementById('ag-'+svc);
+  if (!grid || grid.children.length > 0) return;
+  const items = ADDONS[svc] || [];
+  const lang = document.documentElement.lang || 'vi';
+  items.forEach((item, i) => {
+    const disc = item.discount;
+    const el = document.createElement('div');
+    el.className = 'addon-item' + (disc ? ' discount' : '');
+    el.dataset.price = item.price;
+    el.dataset.idx = i;
+    el.dataset.svc = svc;
+    const sign = item.price >= 0 ? '+' : '';
+    el.innerHTML = `
+      <div class="addon-top">
+        <div class="addon-info">
+          <div class="addon-name">${item.vi}</div>
+          <div class="addon-unit-price">${sign}₩${Math.abs(item.price).toLocaleString('ko-KR')}/${item.unit}</div>
+        </div>
+      </div>
+      <div class="addon-ctrl">
+        <button class="addon-btn" onclick="changeQty(this,-1)">−</button>
+        <input class="addon-qty" type="number" value="0" min="0" max="99" readonly>
+        <button class="addon-btn" onclick="changeQty(this,1)">+</button>
+        <span class="addon-subtotal" id="sub-${svc}-${i}">₩0</span>
+      </div>`;
+    grid.appendChild(el);
+  });
+}
+
+function changeQty(btn, delta) {
+  const ctrl = btn.closest('.addon-ctrl');
+  const inp = ctrl.querySelector('.addon-qty');
+  const item = btn.closest('.addon-item');
+  const svc = item.dataset.svc;
+  const idx = item.dataset.idx;
+  const unitPrice = parseInt(item.dataset.price);
+  let qty = parseInt(inp.value) + delta;
+  if (qty < 0) qty = 0;
+  inp.value = qty;
+  item.classList.toggle('active', qty > 0);
+  const sub = document.getElementById(`sub-${svc}-${idx}`);
+  const total = unitPrice * qty;
+  const sign = total >= 0 ? '' : '';
+  sub.textContent = (qty > 0 ? (total >= 0 ? '+' : '') + '₩' + total.toLocaleString('ko-KR') : '₩0');
+  updateCalc();
+}
+
+// ── CALC STATE ──
+let selectedPkgPrice = 0;
+let selectedPkgName = '';
+
+function selectPkg(btn) {
+  const card = btn.closest('.pkg-card');
+  const activeSvc = getActiveSvc();
+  document.querySelectorAll('#svc-'+activeSvc+' .pkg-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  selectedPkgPrice = parseInt(card.dataset.price);
+  selectedPkgName = card.dataset.name;
+  // reset qty
+  document.querySelectorAll('#svc-'+activeSvc+' .addon-qty').forEach(i => {
+    i.value = 0;
+    i.closest('.addon-item').classList.remove('active');
+  });
+  document.querySelectorAll('#svc-'+activeSvc+' [id^="sub-"]').forEach(s => s.textContent = '₩0');
+  updateCalc();
+}
+
+function updateCalc() {
+  const sticky = document.getElementById('calcSticky');
+  const stickyNum = document.getElementById('stickyNum');
+  const stickyBreak = document.getElementById('stickyBreak');
+  if (!selectedPkgName) { sticky.classList.remove('show'); return; }
+  sticky.classList.add('show');
+  const activeSvc = getActiveSvc();
+  let addonTotal = 0;
+  let breakLines = [];
+  document.querySelectorAll('#svc-'+activeSvc+' .addon-item').forEach(item => {
+    const qty = parseInt(item.querySelector('.addon-qty').value);
+    if (qty > 0) {
+      const price = parseInt(item.dataset.price);
+      const sub = price * qty;
+      addonTotal += sub;
+      const name = item.querySelector('.addon-name').textContent;
+      breakLines.push({name: name + ' ×' + qty, val: sub});
+    }
+  });
+  const total = selectedPkgPrice + addonTotal;
+  stickyNum.textContent = total.toLocaleString('ko-KR');
+  let html = `<div class="calc-sticky-line"><span>${selectedPkgName}</span><span>₩${selectedPkgPrice.toLocaleString('ko-KR')}</span></div>`;
+  breakLines.forEach(l => {
+    html += `<div class="calc-sticky-line"><span>${l.name}</span><span>${l.val>=0?'+':''}₩${l.val.toLocaleString('ko-KR')}</span></div>`;
+  });
+  stickyBreak.innerHTML = html;
+}
+
+function resetCalc() {
+  selectedPkgPrice = 0; selectedPkgName = '';
+  document.querySelectorAll('.pkg-card').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('.addon-qty').forEach(i => { i.value=0; i.closest('.addon-item').classList.remove('active'); });
+  document.querySelectorAll('[id^="sub-"]').forEach(s => s.textContent='₩0');
+  document.getElementById('calcSticky').classList.remove('show');
+}
+
+function getActiveSvc() {
+  const active = document.querySelector('.svc-tab.active');
+  if (!active) return 'cuoi';
+  const id = active.id.replace('tab-','');
+  return id || 'cuoi';
+}
+
+// ── SERVICE TABS ──
+function showSvc(id, btn) {
+  document.querySelectorAll('.svc-panel').forEach(p => p.style.display='none');
+  document.querySelectorAll('.svc-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('svc-'+id).style.display='block';
+  btn.classList.add('active');
+  btn.id = 'tab-'+id;
+  // update nav logo for hanbok
+  const logo = document.getElementById('navLogo');
+  if (id === 'hanbok') {
+    logo.innerHTML = 'SsangHy <b>·</b> Hanbok';
+  } else {
+    logo.innerHTML = 'San <b>·</b> Studio';
+  }
+  resetCalc();
+  renderAddons(id);
+}
+
+// ── SUB TABS ──
+function showSub(svc, id, btn) {
+  const panel = document.getElementById('svc-'+svc);
+  panel.querySelectorAll('.sub-panel').forEach(p => p.style.display='none');
+  panel.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(svc+'-'+id).style.display='block';
+  btn.classList.add('active');
+  panel.querySelectorAll('.pkg-card').forEach(c => c.classList.remove('selected'));
+  selectedPkgPrice = 0; selectedPkgName = '';
+  document.getElementById('calcSticky').classList.remove('show');
+}
+
+// ── PRINT TABS ──
+function showPrint(id, btn) {
+  document.querySelectorAll('[id^="print-"]').forEach(p => p.style.display='none');
+  document.querySelectorAll('.print-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('print-'+id).style.display='block';
+  btn.classList.add('active');
+}
+
+// ── BOOK MODAL ──
+function openBook() {
+  document.getElementById('bookOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeBook(e) {
+  if (e.target === document.getElementById('bookOverlay')) closeBookDirect();
+}
+function closeBookDirect() {
+  document.getElementById('bookOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeBookDirect(); });
+
+// ── SMOOTH SCROLL ──
+function smoothTo(id) {
+  event.preventDefault();
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({behavior:'smooth'});
+}
+
+// ── LANGUAGE ──
+function setLang(lang) {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-lang]').forEach(el => {
+    el.classList.toggle('lx', el.dataset.lang === lang);
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent.trim().toLowerCase() === lang);
+  });
+}
+setLang('vi');
+
+// ── SCROLL REVEAL ──
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:.1});
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+// ── INIT ADDONS ──
+renderAddons('cuoi');
+</script>
+
+<!-- Cherry Blossom Canvas -->
+<canvas class="blossom-canvas" id="blossomCanvas"></canvas>
+<script>
+(function(){
+  const canvas = document.getElementById('blossomCanvas');
+  const ctx = canvas.getContext('2d');
+  const petals = [];
+  const COLORS = ['#F2B8C6','#F9D5E0','#E8A0B4','#FAC8D8','#F0C0D0'];
+  function resize(){ canvas.width=window.innerWidth; canvas.height=window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function createPetal() {
+    return {
+      x: Math.random() * canvas.width,
+      y: -20,
+      size: Math.random()*8+4,
+      speedX: (Math.random()-0.5)*1.2,
+      speedY: Math.random()*1.2+0.5,
+      rotation: Math.random()*Math.PI*2,
+      rotSpeed: (Math.random()-0.5)*0.06,
+      opacity: Math.random()*0.6+0.3,
+      color: COLORS[Math.floor(Math.random()*COLORS.length)],
+      swing: Math.random()*Math.PI*2,
+      swingSpeed: Math.random()*0.03+0.01,
+      swingAmp: Math.random()*1.5+0.5,
+    };
+  }
+
+  function drawPetal(p) {
+    ctx.save();
+    ctx.globalAlpha = p.opacity;
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rotation);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    // Oval petal shape
+    ctx.ellipse(0, 0, p.size * 0.5, p.size, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Highlight
+    ctx.globalAlpha = p.opacity * 0.4;
+    ctx.fillStyle = '#fff';
+    ctx.beginPath();
+    ctx.ellipse(-p.size*0.1, -p.size*0.2, p.size*0.15, p.size*0.35, -0.3, 0, Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  let frame = 0;
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    frame++;
+    // Spawn petals
+    if (frame % 12 === 0 && petals.length < 60) petals.push(createPetal());
+    for (let i = petals.length - 1; i >= 0; i--) {
+      const p = petals[i];
+      p.swing += p.swingSpeed;
+      p.x += p.speedX + Math.sin(p.swing) * p.swingAmp;
+      p.y += p.speedY;
+      p.rotation += p.rotSpeed;
+      if (p.y > canvas.height + 20) { petals.splice(i, 1); continue; }
+      drawPetal(p);
+    }
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+</script>
+</body>
+</html>
